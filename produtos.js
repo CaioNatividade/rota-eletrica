@@ -16,16 +16,16 @@ const products = [
     motor: "300W (500W pico)",
     speedKmh: 25,
     speed: "25 km/h",
-    wheels: "10\" (Pneumático)",
+    wheels: '10" (Pneumático)',
     brakes: "Tambor + E-ABS",
-    suspension: "Rígida (Pneus 10\")",
+    suspension: 'Rígida (Pneus 10")',
     weight: 16.2,
     weightload: "16,2 kg / 100 kg",
     mode: "throttle",
     contran: "autopropelido",
     removable: false,
     fallbackImage: "scooter.webp",
-    url: "https://lista.mercadolivre.com.br/patinete-eletrico-xiaomi-4-lite"
+    url: "https://lista.mercadolivre.com.br/patinete-eletrico-xiaomi-4-lite",
   },
   {
     id: "foston-s09-pro",
@@ -43,7 +43,7 @@ const products = [
     motor: "350W Brushless",
     speedKmh: 30,
     speed: "30 km/h",
-    wheels: "8.5\" (Sólido antifuro)",
+    wheels: '8.5" (Sólido antifuro)',
     brakes: "Disco Traseiro + E-ABS",
     suspension: "Rígida",
     weight: 13.5,
@@ -52,7 +52,7 @@ const products = [
     contran: "autopropelido",
     removable: false,
     fallbackImage: "scooter.webp",
-    url: "https://www.mercadolivre.com.br/patinete-eletrico-foston-s09-pro-original-dobravel/p/MLB23525587"
+    url: "https://www.mercadolivre.com.br/patinete-eletrico-foston-s09-pro-original-dobravel/p/MLB23525587",
   },
   {
     id: "honeywhale-m2-pro",
@@ -70,7 +70,7 @@ const products = [
     motor: "500W",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "8.5\" (Pneumático)",
+    wheels: '8.5" (Pneumático)',
     brakes: "Disco Traseiro + E-brake",
     suspension: "Dianteira e Traseira",
     weight: 14.5,
@@ -79,7 +79,7 @@ const products = [
     contran: "autopropelido",
     removable: false,
     fallbackImage: "scooter.webp",
-    url: "https://lista.mercadolivre.com.br/patinete-honeywhale-m2-pro"
+    url: "https://lista.mercadolivre.com.br/patinete-honeywhale-m2-pro",
   },
   {
     id: "yoyo-v01-500w",
@@ -97,7 +97,7 @@ const products = [
     motor: "500W",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "10\" (Tubeless)",
+    wheels: '10" (Tubeless)',
     brakes: "Disco + E-ABS",
     suspension: "Dianteira",
     weight: 17.5,
@@ -106,7 +106,7 @@ const products = [
     contran: "autopropelido",
     removable: false,
     fallbackImage: "scooter.webp",
-    url: "https://lista.mercadolivre.com.br/patinete-eletrico-yoyo-v01"
+    url: "https://lista.mercadolivre.com.br/patinete-eletrico-yoyo-v01",
   },
   {
     id: "honeywhale-t5-1500w",
@@ -124,7 +124,7 @@ const products = [
     motor: "2x 750W (1500W)",
     speedKmh: 45,
     speed: "45 km/h",
-    wheels: "10\" (Off-road)",
+    wheels: '10" (Off-road)',
     brakes: "Disco Duplo",
     suspension: "Dianteira e Traseira",
     weight: 29.0,
@@ -133,7 +133,7 @@ const products = [
     contran: "ciclomotor",
     removable: false,
     fallbackImage: "scooter.webp",
-    url: "https://lista.mercadolivre.com.br/patinete-eletrico-honeywhale-t5"
+    url: "https://lista.mercadolivre.com.br/patinete-eletrico-honeywhale-t5",
   },
 
   // === BIKES ELÉTRICAS DE ENTRADA / URBANAS ===
@@ -153,7 +153,7 @@ const products = [
     motor: "800W",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "26\" (Urbana)",
+    wheels: '26" (Urbana)',
     brakes: "Tambor / V-Brake",
     suspension: "Dianteira",
     weight: 38.0,
@@ -162,7 +162,7 @@ const products = [
     contran: "autopropelido",
     removable: true,
     fallbackImage: "urban.webp",
-    url: "https://lista.mercadolivre.com.br/bicicleta-eletrica-duos-confort-800w"
+    url: "https://lista.mercadolivre.com.br/bicicleta-eletrica-duos-confort-800w",
   },
   {
     id: "smartway-route-350w",
@@ -180,7 +180,7 @@ const products = [
     motor: "350W",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "14\" / 16\" (Compacta)",
+    wheels: '14" / 16" (Compacta)',
     brakes: "Tambor / Disco",
     suspension: "Dianteira e Traseira",
     weight: 34.0,
@@ -189,7 +189,7 @@ const products = [
     contran: "autopropelido",
     removable: true,
     fallbackImage: "folding.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-smartway-route-350w-sem-cnh-recarregavel-cor-vermelho-branco/p/MLB37187580"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-smartway-route-350w-sem-cnh-recarregavel-cor-vermelho-branco/p/MLB37187580",
   },
   {
     id: "atrio-miami-350w",
@@ -207,7 +207,7 @@ const products = [
     motor: "350W (Shimano 6V)",
     speedKmh: 25,
     speed: "25 km/h",
-    wheels: "26\" (Urbana Retrô)",
+    wheels: '26" (Urbana Retrô)',
     brakes: "V-Brake",
     suspension: "Rígida",
     weight: 23.0,
@@ -216,7 +216,7 @@ const products = [
     contran: "bike",
     removable: true,
     fallbackImage: "urban.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-miami-aro-26-350w-78ah-6v-atrio-bi208bw-cor-bege/p/MLB39793414"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-miami-aro-26-350w-78ah-6v-atrio-bi208bw-cor-bege/p/MLB39793414",
   },
 
   // === BIKES ELÉTRICAS INTERMEDIÁRIAS E FAT BIKES ===
@@ -236,7 +236,7 @@ const products = [
     motor: "1000W",
     speedKmh: 32,
     speed: "32 km/h (45 desbl.)",
-    wheels: "26\" x 4.0",
+    wheels: '26" x 4.0',
     brakes: "Disco Mecânico",
     suspension: "Dianteira",
     weight: null,
@@ -245,7 +245,7 @@ const products = [
     contran: "autopropelido",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-m10plus-motor-1000w-para-adultos-32kmh/up/MLBU4157319331?pdp_filters=item_id%3AMLB4819067365"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-m10plus-motor-1000w-para-adultos-32kmh/up/MLBU4157319331?pdp_filters=item_id%3AMLB4819067365",
   },
   {
     id: "eskute-e6",
@@ -263,7 +263,7 @@ const products = [
     motor: "1000W (ctrl 30A / ~1440W pico)",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "20\" (Fat)",
+    wheels: '20" (Fat)',
     brakes: "Disco Hidráulico",
     suspension: "Dianteira",
     weight: null,
@@ -272,10 +272,12 @@ const products = [
     contran: "bike",
     removable: true,
     fallbackImage: "bike.webp",
-    imageUrl: "https://images.tcdn.com.br/img/img_prod/394779/bicicleta_eletrica_1000w_eskute_e6_48v_20ah_1_20261014150133_2eebd0a28415.jpg",
-    imageSource: "https://www.lojagtsm1.com.br/bicicletas/bicicleta-eletrica-1000w-eskute-e6-48v-20ah",
+    imageUrl:
+      "https://images.tcdn.com.br/img/img_prod/394779/bicicleta_eletrica_1000w_eskute_e6_48v_20ah_1_20261014150133_2eebd0a28415.jpg",
+    imageSource:
+      "https://www.lojagtsm1.com.br/bicicletas/bicicleta-eletrica-1000w-eskute-e6-48v-20ah",
     imageCredit: "Loja GTS M1",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-eskute-e6-1000w-bateria-litio-removivel-48v-20ah-85km-freio-hidraulico-nfc-preto-ipx5/p/MLB81448795?pdp_filters=item_id%3AMLB7974681506"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-eskute-e6-1000w-bateria-litio-removivel-48v-20ah-85km-freio-hidraulico-nfc-preto-ipx5/p/MLB81448795?pdp_filters=item_id%3AMLB7974681506",
   },
   {
     id: "tronluk-gt600pro",
@@ -293,7 +295,7 @@ const products = [
     motor: "1000W",
     speedKmh: 45,
     speed: "45 km/h",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Mecânico",
     suspension: "Central",
     weight: 45.0,
@@ -302,7 +304,7 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-gt600pro-1000w-48v18ah-45kmh-aro-pneu40/up/MLBU5421125419"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-gt600pro-1000w-48v18ah-45kmh-aro-pneu40/up/MLBU5421125419",
   },
   {
     id: "ridingtimes-z8",
@@ -320,7 +322,7 @@ const products = [
     motor: "750W / 1500W pico (80 Nm)",
     speedKmh: 50,
     speed: "50 km/h",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Mecânico + E-brake",
     suspension: "Dianteira e Traseira",
     weight: 35.8,
@@ -329,7 +331,7 @@ const products = [
     contran: "ciclomotor",
     removable: true,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-z8-1500w-fat-bike-bateria-removivel/up/MLBU5614143956?pdp_filters=item_id:MLB7848552146"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-z8-1500w-fat-bike-bateria-removivel/up/MLBU5614143956?pdp_filters=item_id:MLB7848552146",
   },
   {
     id: "hdj-g60",
@@ -347,7 +349,7 @@ const products = [
     motor: "1000W (40–60 Nm)",
     speedKmh: 32,
     speed: "32 km/h (50 desbl.)",
-    wheels: "20\" (Fat)",
+    wheels: '20" (Fat)',
     brakes: "Disco Hidráulico",
     suspension: "Dianteira e Traseira",
     weight: null,
@@ -356,7 +358,7 @@ const products = [
     contran: "autopropelido",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/hdjbicicleta-eletrica-g60-1000w-48v-20ah-aro-20-ate-50km/up/MLBU5291765079?pdp_filters=item_id%3AMLB7714485166"
+    url: "https://www.mercadolivre.com.br/hdjbicicleta-eletrica-g60-1000w-48v-20ah-aro-20-ate-50km/up/MLBU5291765079?pdp_filters=item_id%3AMLB7714485166",
   },
   {
     id: "amyet-s8-s",
@@ -374,7 +376,7 @@ const products = [
     motor: "1500W pico",
     speedKmh: 45,
     speed: "—",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Hidráulico",
     suspension: "Dianteira e Traseira",
     weight: null,
@@ -383,7 +385,7 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-amyet-s8-s-1500w-freios-hidraulicos-20x4/up/MLBU5847868125?pdp_filters=item_id:MLB7986967250"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-amyet-s8-s-1500w-freios-hidraulicos-20x4/up/MLBU5847868125?pdp_filters=item_id:MLB7986967250",
   },
   {
     id: "dirt-rocket-cross",
@@ -401,7 +403,7 @@ const products = [
     motor: "1500W",
     speedKmh: 55,
     speed: "55 km/h",
-    wheels: "14\" (Cross)",
+    wheels: '14" (Cross)',
     brakes: "Disco Mecânico",
     suspension: "Dianteira e Traseira",
     weight: 51.0,
@@ -410,7 +412,7 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-bike-eletrica-15003500w-48v-ebike-moto-adulto/up/MLBU5931071938?pdp_filters=item_id%3AMLB8000181568"
+    url: "https://www.mercadolivre.com.br/bicicleta-bike-eletrica-15003500w-48v-ebike-moto-adulto/up/MLBU5931071938?pdp_filters=item_id%3AMLB8000181568",
   },
   {
     id: "atv20",
@@ -428,7 +430,7 @@ const products = [
     motor: "1000W",
     speedKmh: 48,
     speed: "48 km/h (desbl.)",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Hidráulico (180mm)",
     suspension: "Dianteira e Traseira",
     weight: 42.3,
@@ -437,7 +439,7 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-1000w-fat-ebike-bateria-48v-ciclismo-moto/up/MLBU5989325914"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-1000w-fat-ebike-bateria-48v-ciclismo-moto/up/MLBU5989325914",
   },
   {
     id: "honeywhale-k6s",
@@ -455,7 +457,7 @@ const products = [
     motor: "500W / 1000W (65 Nm)",
     speedKmh: 55,
     speed: "55 km/h",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Hidráulico",
     suspension: "Dianteira e Traseira",
     weight: 43.0,
@@ -465,9 +467,10 @@ const products = [
     removable: null,
     fallbackImage: "bike.webp",
     imageUrl: "https://honeywhale.com.br/wp-content/uploads/2026/05/2.png",
-    imageSource: "https://www.honeywhale.com.br/produto/k6s-bicicleta-eletrica-pneus-fat/",
+    imageSource:
+      "https://www.honeywhale.com.br/produto/k6s-bicicleta-eletrica-pneus-fat/",
     imageCredit: "Honeywhale Brasil",
-    url: "https://www.mercadolivre.com.br/honeywhale-k6s-bicicleta-eletrica-adulto-1000w-55kmh-65km-150kg-156ah-bike-moto-velocidader-autonomia-carge-freios-hidraulicos-honey-whale-ebike-com-2026-encosto-aprimorado-e-acessorios-20-aro/p/MLB78739984?pdp_filters=item_id%3AMLB5669187423"
+    url: "https://www.mercadolivre.com.br/honeywhale-k6s-bicicleta-eletrica-adulto-1000w-55kmh-65km-150kg-156ah-bike-moto-velocidader-autonomia-carge-freios-hidraulicos-honey-whale-ebike-com-2026-encosto-aprimorado-e-acessorios-20-aro/p/MLB78739984?pdp_filters=item_id%3AMLB5669187423",
   },
   {
     id: "honeywhale-s150",
@@ -485,7 +488,7 @@ const products = [
     motor: "350W / 720W (55 Nm)",
     speedKmh: 35,
     speed: "35 km/h",
-    wheels: "29\" (comum)",
+    wheels: '29" (comum)',
     brakes: "Disco Mecânico",
     suspension: "Dianteira",
     weight: 32.8,
@@ -494,10 +497,12 @@ const products = [
     contran: "ciclomotor",
     removable: true,
     fallbackImage: "urban.webp",
-    imageUrl: "https://honeywhale.com.br/wp-content/uploads/2026/08/%E7%94%BB%E6%9D%BF-4-%E6%8B%B7%E8%B4%9D.jpg",
-    imageSource: "https://www.honeywhale.com.br/produto/s150-bicicleta-eletrica-aro-48v-100km/",
+    imageUrl:
+      "https://honeywhale.com.br/wp-content/uploads/2026/08/%E7%94%BB%E6%9D%BF-4-%E6%8B%B7%E8%B4%9D.jpg",
+    imageSource:
+      "https://www.honeywhale.com.br/produto/s150-bicicleta-eletrica-aro-48v-100km/",
     imageCredit: "Honeywhale Brasil",
-    url: "https://www.mercadolivre.com.br/honeywhale-s150-bicicleta-eletrica-adulto-720w-100km-35kmh-48v225ah-bateria-litio-removivel-bike-potencia-autonomia-velocidade-max-ebike-potente-com-amortecedor-e-freio-29-aro-pneus-ate-150kg/p/MLB74406653?pdp_filters=item_id%3AMLB4949692815"
+    url: "https://www.mercadolivre.com.br/honeywhale-s150-bicicleta-eletrica-adulto-720w-100km-35kmh-48v225ah-bateria-litio-removivel-bike-potencia-autonomia-velocidade-max-ebike-potente-com-amortecedor-e-freio-29-aro-pneus-ate-150kg/p/MLB74406653?pdp_filters=item_id%3AMLB4949692815",
   },
   {
     id: "amyet-eb26",
@@ -515,7 +520,7 @@ const products = [
     motor: "1000W",
     speedKmh: 45,
     speed: "45 km/h",
-    wheels: "26\" x 4.0",
+    wheels: '26" x 4.0',
     brakes: "Disco Mecânico",
     suspension: "Dianteira",
     weight: 38.0,
@@ -524,10 +529,11 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    imageUrl: "https://cdn.shopify.com/s/files/1/0794/6292/4566/files/EB26-B.jpg?v=1727509849",
+    imageUrl:
+      "https://cdn.shopify.com/s/files/1/0794/6292/4566/files/EB26-B.jpg?v=1727509849",
     imageSource: "https://amyet.com/products/eb26",
     imageCredit: "AMYET",
-    url: "https://www.mercadolivre.com.br/fat-tire-1000w-48v15ah-aro26-tracao-total-areia-neve-lama/up/MLBU4721935838?pdp_filters=item_id%3AMLB7406236666"
+    url: "https://www.mercadolivre.com.br/fat-tire-1000w-48v15ah-aro26-tracao-total-areia-neve-lama/up/MLBU4721935838?pdp_filters=item_id%3AMLB7406236666",
   },
   {
     id: "engwe-m20-2bat",
@@ -545,7 +551,7 @@ const products = [
     motor: "750W / 1000W (55 Nm)",
     speedKmh: 45,
     speed: "45 km/h",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Mecânico",
     suspension: "Dianteira e Traseira",
     weight: 45.9,
@@ -554,10 +560,11 @@ const products = [
     contran: "ciclomotor",
     removable: true,
     fallbackImage: "bike.webp",
-    imageUrl: "https://engwe.com/cdn/shop/files/M20.png?crop=center&height=1200&v=1794550110&width=1200",
+    imageUrl:
+      "https://engwe.com/cdn/shop/files/M20.png?crop=center&height=1200&v=1794550110&width=1200",
     imageSource: "https://engwe.com/products/engwe-m20",
     imageCredit: "ENGWE",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-engwe-m20-750w-duas-baterias/up/MLBU5275257412?pdp_filters=item_id%3AMLB5274960535"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-engwe-m20-750w-duas-baterias/up/MLBU5275257412?pdp_filters=item_id%3AMLB5274960535",
   },
   {
     id: "ikingi-s6-pro",
@@ -575,7 +582,7 @@ const products = [
     motor: "1000W (60V)",
     speedKmh: 32,
     speed: "32 km/h",
-    wheels: "20\" x 4.0",
+    wheels: '20" x 4.0',
     brakes: "Disco Hidráulico",
     suspension: "Dianteira e Traseira",
     weight: 43.1,
@@ -584,7 +591,7 @@ const products = [
     contran: "autopropelido",
     removable: null,
     fallbackImage: "bike.webp",
-    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-ikingi-s6-pro-1000w-60v-21ah/up/MLBU6161651626?pdp_filters=item_id%3AMLB8093083534"
+    url: "https://www.mercadolivre.com.br/bicicleta-eletrica-ikingi-s6-pro-1000w-60v-21ah/up/MLBU6161651626?pdp_filters=item_id%3AMLB8093083534",
   },
   {
     id: "honeywhale-bk08",
@@ -602,7 +609,7 @@ const products = [
     motor: "2x 1000W (2100W pico)",
     speedKmh: 55,
     speed: "55–60 km/h",
-    wheels: "26\" x 4.0",
+    wheels: '26" x 4.0',
     brakes: "Disco Mecânico",
     suspension: "Dianteira",
     weight: null,
@@ -611,9 +618,74 @@ const products = [
     contran: "ciclomotor",
     removable: null,
     fallbackImage: "bike.webp",
-    imageUrl: "https://honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_941189-MLA85299036645_052025-F.webp",
-    imageSource: "https://www.honeywhale.com.br/produto/bk08-bicicleta-eletrica-fat-bike-aro-motor-duplo/",
+    imageUrl:
+      "https://honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_941189-MLA85299036645_052025-F.webp",
+    imageSource:
+      "https://www.honeywhale.com.br/produto/bk08-bicicleta-eletrica-fat-bike-aro-motor-duplo/",
     imageCredit: "Honeywhale Brasil",
-    url: "https://www.mercadolivre.com.br/honeywhale-bk08-bicicleta-eletrica-para-adultos-1050w2-65km-55kmh-150kg-scooter-motor-bike-ebike-autonomia-velocidade-maxima-carga-bateria-48v-235ah-21-velocidade-honey-whale/p/MLB50645828?pdp_filters=item_id%3AMLB6805551556"
-  }
+    url: "https://www.mercadolivre.com.br/honeywhale-bk08-bicicleta-eletrica-para-adultos-1050w2-65km-55kmh-150kg-scooter-motor-bike-ebike-autonomia-velocidade-maxima-carga-bateria-48v-235ah-21-velocidade-honey-whale/p/MLB50645828?pdp_filters=item_id%3AMLB6805551556",
+  },
+];
+
+const accessories = [
+  {
+    id: "trava-u-lock",
+    name: "Trava U-Lock Aço Temperado",
+    forType: "all",
+    forLabel: "Bikes e Patinetes",
+    contranRequired: false,
+    price: 139.0,
+    why: "Cadeados de cabo fino são cortados em segundos. Uma U-Lock de 14–16 mm é o mínimo seguro para parar na rua.",
+    url: "https://lista.mercadolivre.com.br/trava-u-lock-bicicleta-reforcada",
+  },
+  {
+    id: "capacete-led",
+    name: "Capacete Urbano com LED Traseiro",
+    forType: "all",
+    forLabel: "Bikes e Patinetes",
+    contranRequired: false,
+    price: 149.0,
+    why: "Absorve impacto acima de 20 km/h e garante visibilidade noturna para carros que vêm atrás.",
+    url: "https://lista.mercadolivre.com.br/capacete-urbano-led-bicicleta-patinete",
+  },
+  {
+    id: "bomba-eletrica",
+    name: "Bomba Elétrica Portátil USB-C",
+    forType: "all",
+    forLabel: "Bikes e Patinetes",
+    contranRequired: false,
+    price: 219.0,
+    why: "Pneu murcho derruba a autonomia em até 20% e causa furos. Calibre em 1 minuto direto na mochila.",
+    url: "https://lista.mercadolivre.com.br/bomba-eletrica-portatil-xiaomi-pneu",
+  },
+  {
+    id: "kit-contran-retrovisor",
+    name: "Kit Retrovisor Esquerdo + Campainha",
+    forType: "all",
+    forLabel: "Obrigatório CONTRAN 996",
+    contranRequired: true,
+    price: 59.0,
+    why: "A Resolução CONTRAN 996/2023 exige campainha, retrovisor esquerdo e sinalização noturna em bikes elétricas e autopropelidos.",
+    url: "https://lista.mercadolivre.com.br/retrovisor-esquerdo-campainha-bicicleta-eletrica",
+  },
+  {
+    id: "suporte-celular-aluminio",
+    name: "Suporte de Celular em Alumínio",
+    forType: "all",
+    forLabel: "Bikes e Patinetes",
+    contranRequired: true,
+    price: 65.0,
+    why: "Prende o celular com firmeza sem vibrar para usar GPS e velocímetro no guidão (exigido pelo CONTRAN se o painel não tiver).",
+    url: "https://lista.mercadolivre.com.br/suporte-celular-aluminio-guidao-bike",
+  },
+  {
+    id: "selante-antifuro",
+    name: "Selante Anti-Furo (Vacina de Pneu)",
+    forType: "all",
+    forLabel: "Bikes e Patinetes",
+    contranRequired: false,
+    price: 49.0,
+    why: "Veda furos pequenos instantaneamente sem precisar desmontar a roda motorizada no meio do trajeto.",
+    url: "https://lista.mercadolivre.com.br/vacina-de-pneu-selante-bicicleta-eletrica",
+  },
 ];

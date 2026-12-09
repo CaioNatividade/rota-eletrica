@@ -1,13 +1,17 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rota Elétrica — Comparador técnico de bikes e patinetes elétricos</title>
-  <meta name="description" content="Compare bicicletas e patinetes elétricos com cálculos reais de bateria (Wh), autonomia pelo seu peso, força em subidas (W/kg) e regras do CONTRAN.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
+  <meta name="description"
+    content="Compare bicicletas e patinetes elétricos com cálculos reais de bateria (Wh), autonomia pelo seu peso, força em subidas (W/kg) e regras do CONTRAN.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
   <link rel="stylesheet" href="style.css?v=20261209c">
 </head>
+
 <body>
   <header>
     <div class="wrap nav">
@@ -15,6 +19,7 @@
       <nav aria-label="Navegação principal">
         <a href="#vitrine">Vitrine</a>
         <a href="#matchmaker">Matchmaker</a>
+        <a href="#kit-essencial">Kit essencial</a>
         <a href="#laboratorio">Calculadora</a>
         <a href="#alertas" class="nav-pill">Grupo de ofertas ↗</a>
       </nav>
@@ -26,7 +31,8 @@
       <div class="intro">
         <p class="eyebrow">BIKES ELÉTRICAS · PATINETES · AUTOPROPELIDOS</p>
         <h1>Escolha seu<br>próximo<br><em>elétrico.</em></h1>
-        <p>Sem chute de catálogo: calculamos a energia real da bateria (Wh), autonomia para o seu peso, força em subidas e enquadramento no CONTRAN.</p>
+        <p>Sem chute de catálogo: calculamos a energia real da bateria (Wh), autonomia para o seu peso, força em subidas
+          e enquadramento no CONTRAN.</p>
         <div class="hero-actions">
           <a class="button lime" href="#vitrine">Explorar e comparar <span>↘</span></a>
           <a class="button" href="#alertas">Entrar no grupo de ofertas <span>⚡</span></a>
@@ -103,7 +109,9 @@
       </div>
 
       <p class="demo-banner">
-        <strong>Aviso de transparência:</strong> Preços de referência levantados no Mercado Livre (sujeitos a alteração na loja). O selo CONTRAN é informativo e baseado nas especificações declaradas no anúncio. Links ainda sem código de afiliado.
+        <strong>Aviso de transparência:</strong> Preços de referência levantados no Mercado Livre (sujeitos a alteração
+        na loja). O selo CONTRAN é informativo e baseado nas especificações declaradas no anúncio. Links ainda sem
+        código de afiliado.
       </p>
 
       <div class="filters">
@@ -171,14 +179,31 @@
       <div id="catalog" class="catalog"></div>
     </section>
 
+    <section id="kit-essencial" class="kit-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">SEGURANÇA, LEI E AUTONOMIA</p>
+          <h2>Kit essencial<span>.</span></h2>
+        </div>
+        <p>Acessórios que evitam furto, multa do CONTRAN e dor de cabeça no dia a dia.</p>
+      </div>
+      <div class="kit-filters" id="kitFilters">
+        <button type="button" data-kit="all" aria-pressed="true">Todos os itens</button>
+        <button type="button" data-kit="contran" aria-pressed="false">Exigido pelo CONTRAN 996</button>
+      </div>
+      <div id="kitGrid" class="kit-grid"></div>
+    </section>
+
     <section id="alertas" class="promo-box">
       <div>
         <p class="eyebrow">RADAR DE QUEDA DE PREÇO</p>
         <h2>Receba promoções reais no WhatsApp ou Telegram.</h2>
-        <p>Bikes e patinetes mudam de preço todo dia e cupons do Mercado Livre duram poucas horas. Entre no grupo gratuito de alertas para receber só ofertas verificadas com bom custo por Wh.</p>
+        <p>Bikes e patinetes mudam de preço todo dia e cupons do Mercado Livre duram poucas horas. Entre no grupo
+          gratuito de alertas para receber só ofertas verificadas com bom custo por Wh.</p>
       </div>
       <div class="promo-actions">
-        <a id="promoWhatsApp" class="button lime" href="#alertas">Entrar no grupo de ofertas (WhatsApp) <span>↗</span></a>
+        <a id="promoWhatsApp" class="button lime" href="#alertas">Entrar no grupo de ofertas (WhatsApp)
+          <span>↗</span></a>
         <a id="promoTelegram" class="button" href="#alertas">Canal de alertas no Telegram <span>↗</span></a>
         <small id="promoStatus" class="promo-note"></small>
       </div>
@@ -188,19 +213,24 @@
       <div>
         <p class="eyebrow">TRADUTOR DE FICHA TÉCNICA</p>
         <h2>De volts a<br>quilômetros.</h2>
-        <p>Volts (V) × ampères-hora (Ah) revelam a energia real armazenada em watt-hora (Wh). Ajuste os controles para simular qualquer modelo e ver o custo na conta de luz.</p>
+        <p>Volts (V) × ampères-hora (Ah) revelam a energia real armazenada em watt-hora (Wh). Ajuste os controles para
+          simular qualquer modelo e ver o custo na conta de luz.</p>
       </div>
       <div class="calculator">
-        <label>Tensão nominal <output id="voltageText"></output><input id="voltage" type="range" min="24" max="72" step="12" value="48"></label>
-        <label>Capacidade <output id="capacityText"></output><input id="capacity" type="range" min="5" max="30" step="0.5" value="15"></label>
-        <label>Consumo estimado <output id="consumptionText"></output><input id="consumption" type="range" min="8" max="30" value="15"></label>
+        <label>Tensão nominal <output id="voltageText"></output><input id="voltage" type="range" min="24" max="72"
+            step="12" value="48"></label>
+        <label>Capacidade <output id="capacityText"></output><input id="capacity" type="range" min="5" max="30"
+            step="0.5" value="15"></label>
+        <label>Consumo estimado <output id="consumptionText"></output><input id="consumption" type="range" min="8"
+            max="30" value="15"></label>
         <div class="battery" aria-hidden="true"><span id="charge"></span></div>
         <div id="energy" aria-live="polite"></div>
         <p id="chargeCost" class="calc-cost"></p>
         <details open>
           <summary>Como isso vira quilômetros?</summary>
           <p id="range"></p>
-          <p>Cenário ilustrativo com 85% da energia nominal utilizável. Peso total, velocidade média, vento e inclinação alteram o resultado real.</p>
+          <p>Cenário ilustrativo com 85% da energia nominal utilizável. Peso total, velocidade média, vento e inclinação
+            alteram o resultado real.</p>
         </details>
       </div>
     </section>
@@ -230,11 +260,13 @@
   <footer>
     <div class="wrap">
       <strong>↯ ROTA ELÉTRICA</strong>
-      <p>Comparador independente de mobilidade elétrica. Preços, especificações e disponibilidade devem ser confirmados no anúncio oficial antes da compra.</p>
+      <p>Comparador independente de mobilidade elétrica. Preços, especificações e disponibilidade devem ser confirmados
+        no anúncio oficial antes da compra.</p>
     </div>
   </footer>
 
   <script src="produtos.js?v=20261209c"></script>
   <script src="app.js?v=20261209c"></script>
 </body>
+
 </html>
