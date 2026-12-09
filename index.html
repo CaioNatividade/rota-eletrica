@@ -1,8 +1,240 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rota Elétrica — Bikes e patinetes</title><meta name="description" content="Explore bicicletas e patinetes elétricos e entenda as especificações de bateria para escolher seu próximo veículo."><link rel="stylesheet" href="style.css?v=20261209b">
-<header><div class="wrap nav"><a href="#" class="brand">↯ ROTA<span>ELÉTRICA</span></a><nav aria-label="Navegação principal"><a href="#vitrine">Vitrine</a><a href="#laboratorio">Guia de bateria ↗</a></nav></div></header>
-<main class="wrap"><section class="hero"><div class="intro"><p class="eyebrow">BIKES ELÉTRICAS / PATINETES</p><h1>Escolha seu<br>próximo<br><em>elétrico.</em></h1><p>Encontre opções para o seu trajeto e entenda o que cada especificação muda na prática.</p><a class="button lime" href="#vitrine">Explorar a vitrine <span>↘</span></a></div><div class="hero-photo" aria-hidden="true"></div></section>
-<section id="vitrine"><div class="section-title"><div><p class="eyebrow">ESCOLHA PELO SEU USO</p><h2>Na vitrine<span>.</span></h2></div><p>Filtre pelo que faz diferença na sua rotina.</p></div>
-<p class="demo-banner"><strong>Preços informados na pesquisa fornecida.</strong> A data da consulta não foi informada. Confirme preço, versão, estoque e condições no anúncio. Os links ainda não são de afiliado.</p><div class="filters"><div id="types" aria-label="Tipo de veículo"><button data-type="Todos" aria-pressed="true">Todos</button><button data-type="Bike elétrica" aria-pressed="false">Bikes</button><button data-type="Patinete elétrico" aria-pressed="false">Patinetes</button></div><label>Orçamento <select id="budget"><option value="99999">Qualquer valor</option><option value="3000">Até R$ 3.000</option><option value="5000">Até R$ 5.000</option><option value="7000">Até R$ 7.000</option><option value="9000">Até R$ 9.000</option></select></label><label>Autonomia declarada <select id="distance"><option value="0">Qualquer distância</option><option value="30">30 km ou mais</option><option value="45">45 km ou mais</option><option value="60">60 km ou mais</option></select></label><label>Peso máximo <select id="weight"><option value="0">Qualquer peso</option><option value="20">Até 20 kg</option><option value="25">Até 25 kg</option><option value="30">Até 30 kg</option></select></label><label>Bateria removível <select id="removable"><option value="all">Tanto faz</option><option value="yes">Sim</option></select></label><button id="clear" type="button">Limpar filtros</button></div>
-<p id="count" aria-live="polite" class="caption"></p><div id="catalog" class="catalog"></div></section>
-<section id="laboratorio" class="lab"><div><p class="eyebrow">TRADUTOR DE FICHA TÉCNICA</p><h2>De volts a<br>quilômetros.</h2><p>Volts (V) e ampères-hora (Ah) juntos indicam quanta energia a bateria armazena. Ajuste os valores para ver o que muda.</p></div><div class="calculator"><label>Tensão nominal <output id="voltageText"></output><input id="voltage" type="range" min="24" max="72" step="12" value="48"></label><label>Capacidade <output id="capacityText"></output><input id="capacity" type="range" min="5" max="30" value="15"></label><label>Consumo estimado <output id="consumptionText"></output><input id="consumption" type="range" min="8" max="30" value="15"></label><div class="battery" aria-hidden="true"><span id="charge"></span></div><div id="energy" aria-live="polite"></div><details><summary>Como isso vira quilômetros?</summary><p id="range"></p><p>Cenário ilustrativo com 85% da energia nominal disponível. Peso, velocidade, subidas e bateria alteram o resultado real.</p></details></div></section>
-</main><footer><div class="wrap"><strong>↯ ROTA ELÉTRICA</strong><p>Dados informados no arquivo de pesquisa. Preços e disponibilidade devem ser confirmados na loja.</p></div></footer><script src="produtos.js?v=20261209b"></script><script src="app.js?v=20261209b"></script></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rota Elétrica — Comparador técnico de bikes e patinetes elétricos</title>
+  <meta name="description" content="Compare bicicletas e patinetes elétricos com cálculos reais de bateria (Wh), autonomia pelo seu peso, força em subidas (W/kg) e regras do CONTRAN.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
+  <link rel="stylesheet" href="style.css?v=20261209c">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#vitrine">Vitrine</a>
+        <a href="#matchmaker">Matchmaker</a>
+        <a href="#laboratorio">Calculadora</a>
+        <a href="#alertas" class="nav-pill">Grupo de ofertas ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <p class="eyebrow">BIKES ELÉTRICAS · PATINETES · AUTOPROPELIDOS</p>
+        <h1>Escolha seu<br>próximo<br><em>elétrico.</em></h1>
+        <p>Sem chute de catálogo: calculamos a energia real da bateria (Wh), autonomia para o seu peso, força em subidas e enquadramento no CONTRAN.</p>
+        <div class="hero-actions">
+          <a class="button lime" href="#vitrine">Explorar e comparar <span>↘</span></a>
+          <a class="button" href="#alertas">Entrar no grupo de ofertas <span>⚡</span></a>
+        </div>
+      </div>
+      <div class="hero-photo" aria-hidden="true">
+        <span class="hero-badge">CONTRAN 996/2023 + FÍSICA REAL</span>
+      </div>
+    </section>
+
+    <section id="matchmaker" class="matchmaker-box">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">PERSONALIZE O CÁLCULO E O RANKING</p>
+          <h2>Seu perfil de uso<span>.</span></h2>
+        </div>
+        <p>Os cards recalculam autonomia real, força em subidas (W/kg) e nota de compatibilidade na hora.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-card">
+          <h3>1. Seus dados</h3>
+          <div class="profile-inputs">
+            <label>
+              Seu peso: <strong id="riderWeightText">75 kg</strong>
+              <input id="riderWeight" type="range" min="45" max="140" step="5" value="75">
+            </label>
+            <label>
+              Terreno principal
+              <select id="terrain">
+                <option value="flat">Plano / ciclovia</option>
+                <option value="mixed" selected>Misto (subidas leves)</option>
+                <option value="hills">Ladeiras fortes</option>
+              </select>
+            </label>
+            <label>
+              Tarifa de energia (R$/kWh)
+              <input id="kwhPrice" type="number" min="0.30" max="2.50" step="0.05" value="0.85">
+            </label>
+          </div>
+        </div>
+
+        <div class="profile-card">
+          <h3>2. O que você prioriza? <small>(peso 1 a 5)</small></h3>
+          <div class="priority-sliders">
+            <label>
+              Autonomia <output id="prioAutonomyText">4</output>
+              <input id="prioAutonomy" type="range" min="1" max="5" value="4">
+            </label>
+            <label>
+              Velocidade / Subida <output id="prioPowerText">3</output>
+              <input id="prioPower" type="range" min="1" max="5" value="3">
+            </label>
+            <label>
+              Leveza / Portabilidade <output id="prioWeightText">3</output>
+              <input id="prioWeight" type="range" min="1" max="5" value="3">
+            </label>
+            <label>
+              Menor Preço <output id="prioPriceText">4</output>
+              <input id="prioPrice" type="range" min="1" max="5" value="4">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="vitrine">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">CATÁLOGO TÉCNICO + COMPARADOR</p>
+          <h2>Na vitrine<span>.</span></h2>
+        </div>
+        <p>Marque até 3 modelos para comparar lado a lado.</p>
+      </div>
+
+      <p class="demo-banner">
+        <strong>Aviso de transparência:</strong> Preços de referência levantados no Mercado Livre (sujeitos a alteração na loja). O selo CONTRAN é informativo e baseado nas especificações declaradas no anúncio. Links ainda sem código de afiliado.
+      </p>
+
+      <div class="filters">
+        <div id="types" aria-label="Tipo de veículo">
+          <button type="button" data-type="Todos" aria-pressed="true">Todos</button>
+          <button type="button" data-type="Bike elétrica" aria-pressed="false">Bikes</button>
+          <button type="button" data-type="Patinete elétrico" aria-pressed="false">Patinetes</button>
+        </div>
+
+        <label>Orçamento
+          <select id="budget">
+            <option value="99999">Qualquer valor</option>
+            <option value="3000">Até R$ 3.000</option>
+            <option value="5000">Até R$ 5.000</option>
+            <option value="7000">Até R$ 7.000</option>
+            <option value="9000">Até R$ 9.000</option>
+          </select>
+        </label>
+
+        <label>Autonomia real mín.
+          <select id="distance">
+            <option value="0">Qualquer distância</option>
+            <option value="20">20 km ou mais</option>
+            <option value="35">35 km ou mais</option>
+            <option value="50">50 km ou mais</option>
+          </select>
+        </label>
+
+        <label>Peso máximo
+          <select id="weight">
+            <option value="0">Qualquer peso</option>
+            <option value="20">Até 20 kg</option>
+            <option value="35">Até 35 kg</option>
+            <option value="45">Até 45 kg</option>
+          </select>
+        </label>
+
+        <label>Bateria removível
+          <select id="removable">
+            <option value="all">Tanto faz</option>
+            <option value="yes">Sim</option>
+          </select>
+        </label>
+
+        <label>Legislação (CONTRAN)
+          <select id="contranFilter">
+            <option value="all">Todas</option>
+            <option value="nocnh">Sem CNH / Sem placa</option>
+          </select>
+        </label>
+
+        <label>Ordenar por
+          <select id="sortBy">
+            <option value="match">Melhor Match (%)</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="range-desc">Maior autonomia real</option>
+            <option value="power-desc">Mais força (W/kg)</option>
+          </select>
+        </label>
+
+        <button id="clear" type="button">Limpar</button>
+      </div>
+
+      <p id="count" aria-live="polite" class="caption"></p>
+      <div id="catalog" class="catalog"></div>
+    </section>
+
+    <section id="alertas" class="promo-box">
+      <div>
+        <p class="eyebrow">RADAR DE QUEDA DE PREÇO</p>
+        <h2>Receba promoções reais no WhatsApp ou Telegram.</h2>
+        <p>Bikes e patinetes mudam de preço todo dia e cupons do Mercado Livre duram poucas horas. Entre no grupo gratuito de alertas para receber só ofertas verificadas com bom custo por Wh.</p>
+      </div>
+      <div class="promo-actions">
+        <a id="promoWhatsApp" class="button lime" href="#alertas">Entrar no grupo de ofertas (WhatsApp) <span>↗</span></a>
+        <a id="promoTelegram" class="button" href="#alertas">Canal de alertas no Telegram <span>↗</span></a>
+        <small id="promoStatus" class="promo-note"></small>
+      </div>
+    </section>
+
+    <section id="laboratorio" class="lab">
+      <div>
+        <p class="eyebrow">TRADUTOR DE FICHA TÉCNICA</p>
+        <h2>De volts a<br>quilômetros.</h2>
+        <p>Volts (V) × ampères-hora (Ah) revelam a energia real armazenada em watt-hora (Wh). Ajuste os controles para simular qualquer modelo e ver o custo na conta de luz.</p>
+      </div>
+      <div class="calculator">
+        <label>Tensão nominal <output id="voltageText"></output><input id="voltage" type="range" min="24" max="72" step="12" value="48"></label>
+        <label>Capacidade <output id="capacityText"></output><input id="capacity" type="range" min="5" max="30" step="0.5" value="15"></label>
+        <label>Consumo estimado <output id="consumptionText"></output><input id="consumption" type="range" min="8" max="30" value="15"></label>
+        <div class="battery" aria-hidden="true"><span id="charge"></span></div>
+        <div id="energy" aria-live="polite"></div>
+        <p id="chargeCost" class="calc-cost"></p>
+        <details open>
+          <summary>Como isso vira quilômetros?</summary>
+          <p id="range"></p>
+          <p>Cenário ilustrativo com 85% da energia nominal utilizável. Peso total, velocidade média, vento e inclinação alteram o resultado real.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="compareBar" class="compare-bar" hidden>
+    <div class="wrap compare-bar-inner">
+      <div id="compareChips" class="compare-chips"></div>
+      <div class="compare-bar-actions">
+        <button id="openCompare" type="button" class="button lime">Comparar selecionados</button>
+        <button id="clearCompare" type="button" class="button">Limpar</button>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="compareModal" class="compare-modal" aria-labelledby="compareTitle">
+    <div class="compare-modal-head">
+      <div>
+        <p class="eyebrow">COMPARAÇÃO TÉCNICA LADO A LADO</p>
+        <h2 id="compareTitle">Comparativo Rota Elétrica</h2>
+      </div>
+      <button id="closeCompare" type="button" class="button" aria-label="Fechar comparador">Fechar ✕</button>
+    </div>
+    <div id="compareTableWrap" class="compare-table-wrap"></div>
+  </dialog>
+
+  <footer>
+    <div class="wrap">
+      <strong>↯ ROTA ELÉTRICA</strong>
+      <p>Comparador independente de mobilidade elétrica. Preços, especificações e disponibilidade devem ser confirmados no anúncio oficial antes da compra.</p>
+    </div>
+  </footer>
+
+  <script src="produtos.js?v=20261209c"></script>
+  <script src="app.js?v=20261209c"></script>
+</body>
+</html>
