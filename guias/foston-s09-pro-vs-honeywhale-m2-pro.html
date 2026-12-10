@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foston S09 Pro vs Honeywhale M2 Pro: qual patinete elétrico vale mais a pena? — Rota Elétrica</title>
+  <meta name="description" content="Comparativo técnico real entre Foston S09 Pro e Honeywhale M2 Pro: bateria em Wh, autonomia real, força em subidas (W/kg), pneus, suspensão e preço.">
+  <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/foston-s09-pro-vs-honeywhale-m2-pro.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261209d">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="../index.html#vitrine">Vitrine</a>
+        <a href="../index.html#matchmaker">Matchmaker</a>
+        <a href="../index.html#kit-essencial">Kit essencial</a>
+        <a href="../index.html#alertas" class="nav-pill">Grupo de ofertas ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap guide-main">
+    <p class="breadcrumb"><a href="../index.html">Início</a> / <span>Comparativos</span> / Foston S09 Pro vs Honeywhale M2 Pro</p>
+
+    <section class="guide-hero">
+      <p class="eyebrow">COMPARATIVO DIRETO · PATINETES ATÉ R$ 2.500</p>
+      <h1>Foston S09 Pro vs Honeywhale M2 Pro<span>.</span></h1>
+      <p>Dois dos patinetes elétricos mais vendidos do Brasil frente a frente — com cálculo real de bateria (Wh), força em subidas (W/kg) e veredito por perfil de uso.</p>
+    </section>
+
+    <article class="guide-article">
+      <h2>Tabela comparativa técnica (piloto de 75 kg)</h2>
+      <div id="duelTable" class="compare-table-wrap"></div>
+
+      <div class="profile-grid" style="margin-top:24px;">
+        <div class="profile-card">
+          <h3>Escolha o Foston S09 Pro se…</h3>
+          <ul>
+            <li>Você quer <strong>mais autonomia real</strong> por carga (374 Wh contra 281 Wh).</li>
+            <li>Prefere <strong>pneu sólido antifuro</strong> para não se preocupar com câmara furada no dia a dia.</li>
+            <li>Busca gastar menos na entrada mantendo bom peso para carregar (13,5 kg).</li>
+          </ul>
+        </div>
+        <div class="profile-card">
+          <h3>Escolha o Honeywhale M2 Pro se…</h3>
+          <ul>
+            <li>Você enfrenta <strong>subidas leves</strong> e quer mais torque (motor de 500 W contra 350 W).</li>
+            <li>Prioriza <strong>conforto no asfalto ruim</strong>: ele traz suspensão dianteira/traseira e pneu pneumático.</li>
+            <li>Faz trajetos mais curtos (até ~15 km reais) e quer mais resposta na arrancada.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="guide-cta">
+        <div>
+          <h3>Quer comparar com Xiaomi 4 Lite ou Yoyo V01?</h3>
+          <p>Abra a vitrine filtrada só com patinetes e marque até 3 modelos no comparador interativo.</p>
+        </div>
+        <a class="button lime" href="../index.html?type=Patinete+elétrico#vitrine">Comparar todos os patinetes <span>↗</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>↯ ROTA ELÉTRICA</strong>
+      <p>Comparativo técnico independente. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
+    </div>
+  </footer>
+
+  <script src="../produtos.js?v=20261209d"></script>
+  <script>
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const a = products.find(p => p.id === 'foston-s09-pro');
+    const b = products.find(p => p.id === 'honeywhale-m2-pro');
+    if (a && b) {
+      const rangeA = Math.round((a.energyWh * 0.85) / 15.5);
+      const rangeB = Math.round((b.energyWh * 0.85) / 15.5);
+      const wA = (a.motorW / (75 + a.weight)).toFixed(1);
+      const wB = (b.motorW / (75 + b.weight)).toFixed(1);
+      document.getElementById('duelTable').innerHTML = `
+        <table class="compare-table">
+          <thead>
+            <tr><th>Critério</th><th>${a.name}</th><th>${b.name}</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Preço de referência</th><td class="${a.price <= b.price ? 'best' : ''}">${money.format(a.price)}</td><td class="${b.price < a.price ? 'best' : ''}">${money.format(b.price)}</td></tr>
+            <tr><th>Energia da bateria (Wh)</th><td class="best">${a.energyWh} Wh (${a.voltage}V ${a.capacity}Ah)</td><td>${b.energyWh} Wh (${b.voltage}V ${b.capacity}Ah)</td></tr>
+            <tr><th>Autonomia real est. (75 kg)</th><td class="best">~${rangeA} km</td><td>~${rangeB} km</td></tr>
+            <tr><th>Potência do motor</th><td>${a.motor}</td><td class="best">${b.motor}</td></tr>
+            <tr><th>Força em subidas (W/kg)</th><td>${wA} W/kg</td><td class="best">${wB} W/kg</td></tr>
+            <tr><th>Peso</th><td class="best">${a.weight} kg</td><td>${b.weight} kg</td></tr>
+            <tr><th>Pneus e Suspensão</th><td>${a.wheels} · ${a.suspension}</td><td class="best">${b.wheels} · ${b.suspension}</td></tr>
+            <tr><th>CONTRAN 996/2023</th><td>Autopropelido (Sem CNH)</td><td>Autopropelido (Sem CNH)</td></tr>
+            <tr><th>Oferta</th><td><a class="button lime" href="${a.url}" target="_blank" rel="noopener">Ver no ML ↗</a></td><td><a class="button lime" href="${b.url}" target="_blank" rel="noopener">Ver no ML ↗</a></td></tr>
+          </tbody>
+        </table>`;
+    }
+  </script>
+</body>
+</html>

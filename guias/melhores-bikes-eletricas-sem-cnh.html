@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Melhores Bikes Elétricas sem CNH em 2026 (CONTRAN 996/2023) — Rota Elétrica</title>
+  <meta name="description" content="Veja quais bicicletas elétricas e autopropelidos podem rodar sem CNH, sem placa e sem IPVA pela Resolução CONTRAN 996/2023, com cálculo real de bateria e força.">
+  <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/melhores-bikes-eletricas-sem-cnh.html">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
+  <link rel="stylesheet" href="../style.css?v=20261209d">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Precisa de CNH para andar de bicicleta elétrica no Brasil?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Não, desde que a bicicleta elétrica tenha motor de até 1.000 W nominais, assistência limitada a 32 km/h e funcione apenas por pedal assistido (sem acelerador independente). Modelos autopropelidos de até 1.000 W e 32 km/h também dispensam CNH e placa."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Qual a diferença entre bicicleta elétrica e ciclomotor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Veículos que passam de 1.000 W nominais ou ultrapassam 32 km/h entram na categoria de ciclomotor e exigem emplacamento, RENAVAM, capacete e CNH categoria A ou ACC."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="../index.html#vitrine">Vitrine</a>
+        <a href="../index.html#matchmaker">Matchmaker</a>
+        <a href="../index.html#kit-essencial">Kit essencial</a>
+        <a href="../index.html#alertas" class="nav-pill">Grupo de ofertas ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap guide-main">
+    <p class="breadcrumb"><a href="../index.html">Início</a> / <span>Guias</span> / Bikes sem CNH</p>
+
+    <section class="guide-hero">
+      <p class="eyebrow">GUIA DE LEGISLAÇÃO · RESOLUÇÃO CONTRAN 996/2023</p>
+      <h1>Melhores Bikes Elétricas que não precisam de CNH<span>.</span></h1>
+      <p>Entenda os 4 limites da lei para rodar sem habilitação, sem placa e sem IPVA — e veja os modelos do nosso catálogo que respeitam a regra.</p>
+    </section>
+
+    <article class="guide-article">
+      <div class="guide-callout">
+        <h2>O checklist rápido da lei</h2>
+        <ul>
+          <li><strong>Potência nominal:</strong> até <strong>1.000 W</strong>.</li>
+          <li><strong>Velocidade máxima assistida:</strong> corte em <strong>32 km/h</strong>.</li>
+          <li><strong>Bicicleta elétrica:</strong> funciona por <em>pedal assistido</em> (sem acelerador independente).</li>
+          <li><strong>Autopropelido:</strong> até 1.000 W e 32 km/h, largura máx. 70 cm e entre-eixos máx. 130 cm.</li>
+          <li><strong>Equipamentos obrigatórios:</strong> campainha, sinalização noturna (dianteira, traseira e lateral), velocímetro e retrovisor esquerdo (para bikes).</li>
+        </ul>
+      </div>
+
+      <h2>Modelos sem CNH / sem placa no catálogo</h2>
+      <p>Abaixo estão as bicicletas elétricas e autopropelidos filtrados automaticamente da nossa base com cálculo de energia real (Wh) e força para um piloto de 75 kg:</p>
+
+      <div id="guideList" class="catalog"></div>
+
+      <div class="guide-cta">
+        <div>
+          <h3>Quer simular com o seu peso e terreno?</h3>
+          <p>Use o Matchmaker na página principal para recalcular autonomia real e comparar até 3 modelos lado a lado.</p>
+        </div>
+        <a class="button lime" href="../index.html?contranFilter=nocnh#vitrine">Abrir vitrine filtrada sem CNH <span>↗</span></a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>↯ ROTA ELÉTRICA</strong>
+      <p>Guia informativo baseado na Resolução CONTRAN nº 996/2023. Confira sempre as especificações do anúncio antes da compra.</p>
+    </div>
+  </footer>
+
+  <script src="../produtos.js?v=20261209d"></script>
+  <script>
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const list = products.filter(p => p.type === 'Bike elétrica' && p.contran !== 'ciclomotor');
+    document.getElementById('guideList').innerHTML = list.map(p => {
+      const estRange = Math.round((p.energyWh * 0.85) / (p.mode === 'pas' ? 9.5 : 14));
+      const wKg = (p.motorW / (75 + (p.weight || 35))).toFixed(1);
+      const img = p.imageUrl || ('../' + (p.fallbackImage || 'bike.webp'));
+      return `
+        <article class="product">
+          <div class="product-photo ${p.imageUrl ? 'contain' : ''}">
+            <img src="${img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${p.fallbackImage || 'bike.webp'}';">
+          </div>
+          <div class="product-body">
+            <p class="eyebrow">${p.type} · ${p.energyWh} Wh</p>
+            <h3>${p.name}</h3>
+            <div class="badges-row"><span class="badge badge-ok">${p.contran === 'bike' ? 'Bike Elétrica · Sem CNH' : 'Autopropelido · Sem CNH'}</span></div>
+            <div class="calc-strip">
+              <div><strong>~${estRange} km</strong><span>Autonomia (75 kg)</span></div>
+              <div><strong>${wKg} W/kg</strong><span>Força</span></div>
+              <div><strong>${p.speed}</strong><span>Velocidade</span></div>
+            </div>
+            <p class="price">${money.format(p.price)} <small>referência</small></p>
+            <a class="button lime" href="${p.url}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+          </div>
+        </article>`;
+    }).join('');
+  </script>
+</body>
+</html>
