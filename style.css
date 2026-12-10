@@ -519,6 +519,30 @@ h3 {
   background: var(--paper);
 }
 
+.quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.quick-pick-btn {
+  border: var(--line);
+  background: #fff;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.quick-pick-btn:hover {
+  background: var(--paper);
+}
+
+.quick-pick-btn[aria-pressed="true"] {
+  background: var(--lime);
+  box-shadow: 2px 2px var(--ink);
+}
+
 .filters-mobile-bar {
   display: none;
 }
@@ -691,6 +715,20 @@ h3 {
   flex-direction: column;
 }
 
+.product-top-pick {
+  box-shadow: 6px 6px var(--ink);
+}
+
+.top-pick-banner {
+  background: var(--lime);
+  border-bottom: var(--line);
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
 .product-photo {
   aspect-ratio: 4/3;
   background: #f1efe7;
@@ -813,13 +851,20 @@ h3 {
 .price {
   font-size: 26px;
   font-weight: 700;
-  margin: 10px 0 10px;
+  margin: 10px 0 4px;
   line-height: 1.1;
 }
 
 .price small {
   font-size: 12px;
   font-weight: 500;
+}
+
+.price-installment {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4d4b43;
+  margin: 0 0 10px;
 }
 
 .card-actions {
@@ -1164,6 +1209,18 @@ summary {
 .compare-table td.best {
   background: #e9f6c5;
   font-weight: 700;
+}
+
+.winner-pill {
+  display: inline-block;
+  margin-top: 6px;
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+  padding: 2px 8px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 /* === KIT ESSENCIAL === */

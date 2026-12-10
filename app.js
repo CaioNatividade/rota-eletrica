@@ -92,6 +92,27 @@ function updateButtons() {
     .forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.type === type));
     });
+
+  const budget = byId("budget").value;
+  const sortBy = byId("sortBy").value;
+  const noExtra =
+    type === "Todos" &&
+    byId("distance").value === "0" &&
+    byId("weight").value === "0" &&
+    byId("removable").value === "all" &&
+    byId("contranFilter").value === "all";
+
+  let activeQuick = "";
+  if (noExtra && budget === "99999" && sortBy === "match") activeQuick = "best-match";
+  else if (noExtra && budget === "3000" && sortBy === "match") activeQuick = "budget-3k";
+  else if (noExtra && budget === "99999" && sortBy === "power-desc") activeQuick = "hills";
+  else if (noExtra && budget === "99999" && sortBy === "range-desc") activeQuick = "autonomy";
+
+  byId("quickPicks")
+    ?.querySelectorAll("[data-quick]")
+    .forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.quick === activeQuick));
+    });
 }
 
 function updateCompareButtons() {
@@ -260,8 +281,9 @@ function renderCatalog() {
 
   byId("catalog").innerHTML =
     items
-      .map(({ product, metrics, matchScore }) => {
+      .map(({ product, metrics, matchScore }, index) => {
         const isCompared = compareIds.includes(product.id);
+        const isTopPick = sortBy === "match" && index === 0 && items.length > 1;
         const imgSrc = product.imageUrl || product.fallbackImage || "bike.webp";
         const isExternal = Boolean(product.imageUrl);
         const matchLabel =
@@ -270,6 +292,7 @@ function renderCatalog() {
             : matchScore >= 78
               ? "Ótimo Match"
               : "Match";
+        const installment = money.format(Math.round(product.price / 12));
 
         const photoHtml = `
       <div class="product-photo ${isExternal ? "contain" : ""}">
@@ -284,13 +307,15 @@ function renderCatalog() {
       }`;
 
         return `
-      <article class="product">
+      <article class="product ${isTopPick ? "product-top-pick" : ""}">
+        ${isTopPick ? `<div class="top-pick-banner">★ Melhor escolha pro seu perfil</div>` : ""}
         ${photoHtml}
         <div class="product-body">
           <p class="eyebrow">${escapeHtml(product.type)} · ${product.energyWh} Wh</p>
           <h3>${escapeHtml(product.name)}</h3>
 
           <p class="price">${money.format(product.price)} <small>referência</small></p>
+          <p class="price-installment">ou 12x de ${installment} sem juros no ML</p>
 
           <div class="calc-strip" title="Cálculos baseados no seu perfil de peso e terreno">
             <div>
@@ -324,7 +349,7 @@ function renderCatalog() {
           </details>
 
           <div class="card-actions">
-            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="noopener">Conferir oferta no ML <span>↗</span></a>
             <button type="button" class="compare-btn" data-compare="${escapeHtml(product.id)}" aria-pressed="${isCompared}">
               ${isCompared ? "✓ Comparar" : "+ Comparar"}
             </button>
@@ -454,17 +479,27 @@ function openCompareModal() {
     },
     {
       label: "Link",
-      render: (s) =>
-        `<a class="button lime" href="${escapeHtml(s.product.url)}" target="_blank" rel="noopener">Ver no ML ↗</a>`,
+      render: (s, isWinner) =>
+        `<a class="button ${isWinner ? "lime" : ""}" href="${escapeHtml(s.product.url)}" target="_blank" rel="noopener">Conferir oferta no ML ↗</a>`,
     },
   ];
+
+  const winCounts = selected.map(
+    (s) => rows.filter((r) => r.best && r.best(s)).length,
+  );
+  const maxWins = Math.max(...winCounts);
 
   byId("compareTableWrap").innerHTML = `
     <table class="compare-table">
       <thead>
         <tr>
           <th>Especificação</th>
-          ${selected.map((s) => `<th>${escapeHtml(s.product.name)}</th>`).join("")}
+          ${selected
+            .map((s, idx) => {
+              const isWinner = maxWins > 0 && winCounts[idx] === maxWins;
+              return `<th>${escapeHtml(s.product.name)}${isWinner ? `<br><span class="winner-pill">★ Vencedor (${winCounts[idx]})</span>` : ""}</th>`;
+            })
+            .join("")}
         </tr>
       </thead>
       <tbody>
@@ -473,7 +508,12 @@ function openCompareModal() {
             (row) => `
           <tr>
             <th>${row.label}</th>
-            ${selected.map((s) => `<td class="${row.best && row.best(s) ? "best" : ""}">${row.render(s)}</td>`).join("")}
+            ${selected
+              .map((s, idx) => {
+                const isWinner = maxWins > 0 && winCounts[idx] === maxWins;
+                return `<td class="${row.best && row.best(s) ? "best" : ""}">${row.render(s, isWinner)}</td>`;
+              })
+              .join("")}
           </tr>
         `,
           )
@@ -559,6 +599,29 @@ function renderBattery() {
 }
 
 // Event Listeners
+byId("quickPicks")?.addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-quick]");
+  if (!btn) return;
+  const pick = btn.dataset.quick;
+  type = defaults.type;
+  for (const id of ["budget", "distance", "weight", "removable", "contranFilter"]) {
+    byId(id).value = defaults[id];
+  }
+  if (pick === "budget-3k") {
+    byId("budget").value = "3000";
+    byId("sortBy").value = "match";
+  } else if (pick === "hills") {
+    byId("sortBy").value = "power-desc";
+  } else if (pick === "autonomy") {
+    byId("sortBy").value = "range-desc";
+  } else {
+    byId("sortBy").value = "match";
+  }
+  if (byId("sortByMobile")) byId("sortByMobile").value = byId("sortBy").value;
+  syncURL();
+  renderCatalog();
+});
+
 byId("clear").addEventListener("click", clearFilters);
 byId("types").addEventListener("click", (event) => {
   const button = event.target.closest("button");
