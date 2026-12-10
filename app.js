@@ -44,6 +44,8 @@ let type = ["Todos", "Bike elétrica", "Patinete elétrico"].includes(
   ? params.get("type")
   : defaults.type;
 
+let onlyCoringa = params.get("coringa") === "1";
+
 for (const id of [
   "budget",
   "distance",
@@ -103,10 +105,11 @@ function updateButtons() {
     byId("contranFilter").value === "all";
 
   let activeQuick = "";
-  if (noExtra && budget === "99999" && sortBy === "match") activeQuick = "best-match";
-  else if (noExtra && budget === "3000" && sortBy === "match") activeQuick = "budget-3k";
-  else if (noExtra && budget === "99999" && sortBy === "power-desc") activeQuick = "hills";
-  else if (noExtra && budget === "99999" && sortBy === "range-desc") activeQuick = "autonomy";
+  if (noExtra && onlyCoringa && budget === "99999" && sortBy === "match") activeQuick = "coringa";
+  else if (noExtra && !onlyCoringa && budget === "99999" && sortBy === "match") activeQuick = "best-match";
+  else if (noExtra && !onlyCoringa && budget === "3000" && sortBy === "match") activeQuick = "budget-3k";
+  else if (noExtra && !onlyCoringa && budget === "99999" && sortBy === "power-desc") activeQuick = "hills";
+  else if (noExtra && !onlyCoringa && budget === "99999" && sortBy === "range-desc") activeQuick = "autonomy";
 
   byId("quickPicks")
     ?.querySelectorAll("[data-quick]")
@@ -139,6 +142,11 @@ function syncURL() {
     const value = id === "type" ? type : byId(id).value;
     if (value === defaults[id]) url.searchParams.delete(id);
     else url.searchParams.set(id, value);
+  }
+  if (onlyCoringa) {
+    url.searchParams.set("coringa", "1");
+  } else {
+    url.searchParams.delete("coringa");
   }
   if (compareIds.length) {
     url.searchParams.set("compare", compareIds.join(","));
@@ -179,6 +187,9 @@ function renderActiveFilterChips() {
   const badge = byId("activeFiltersBadge");
   const active = [];
 
+  if (onlyCoringa) {
+    active.push({ key: "coringa", label: "Modelos coringa" });
+  }
   if (type !== defaults.type) {
     active.push({ key: "type", label: type });
   }
@@ -247,6 +258,7 @@ function renderCatalog() {
     const contranOk =
       contranFilter === "all" || product.contran !== "ciclomotor";
     const baseMatch =
+      (!onlyCoringa || product.coringa === true) &&
       (type === "Todos" || product.type === type) &&
       product.price <= budget &&
       (!distance || metrics.realRange >= distance) &&
@@ -306,6 +318,19 @@ function renderCatalog() {
           : ""
       }`;
 
+        const metaParts = [];
+        if (product.coringaTag) {
+          metaParts.push(`<span class="coringa-tag">${escapeHtml(product.coringaTag)}</span>`);
+        }
+        if (product.rating) {
+          metaParts.push(
+            `<span class="rating-pill" title="Avaliação média no Mercado Livre">★ ${numberFmt.format(product.rating)}${product.reviews ? ` <small>(${escapeHtml(product.reviews)})</small>` : ""}</span>`,
+          );
+        }
+        const metaRowHtml = metaParts.length
+          ? `<div class="card-meta-row">${metaParts.join("")}</div>`
+          : "";
+
         return `
       <article class="product ${isTopPick ? "product-top-pick" : ""}">
         ${isTopPick ? `<div class="top-pick-banner">★ Melhor escolha pro seu perfil</div>` : ""}
@@ -313,6 +338,7 @@ function renderCatalog() {
         <div class="product-body">
           <p class="eyebrow">${escapeHtml(product.type)} · ${product.energyWh} Wh</p>
           <h3>${escapeHtml(product.name)}</h3>
+          ${metaRowHtml}
 
           <p class="price">${money.format(product.price)} <small>referência</small></p>
           <p class="price-installment">ou 12x de ${installment} sem juros no ML</p>
@@ -349,7 +375,7 @@ function renderCatalog() {
           </details>
 
           <div class="card-actions">
-            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="noopener">Conferir oferta no ML <span>↗</span></a>
+            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="vitrine-card" data-track-label="${escapeHtml(product.name)}">Conferir oferta no ML <span>↗</span></a>
             <button type="button" class="compare-btn" data-compare="${escapeHtml(product.id)}" aria-pressed="${isCompared}">
               ${isCompared ? "✓ Comparar" : "+ Comparar"}
             </button>
@@ -480,7 +506,7 @@ function openCompareModal() {
     {
       label: "Link",
       render: (s, isWinner) =>
-        `<a class="button ${isWinner ? "lime" : ""}" href="${escapeHtml(s.product.url)}" target="_blank" rel="noopener">Conferir oferta no ML ↗</a>`,
+        `<a class="button ${isWinner ? "lime" : ""}" href="${escapeHtml(s.product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="compare-modal" data-track-label="${escapeHtml(s.product.name)}">Conferir oferta no ML ↗</a>`,
     },
   ];
 
@@ -527,6 +553,7 @@ function openCompareModal() {
 
 function clearFilters() {
   type = defaults.type;
+  onlyCoringa = false;
   for (const id of [
     "budget",
     "distance",
@@ -604,6 +631,7 @@ byId("quickPicks")?.addEventListener("click", (event) => {
   if (!btn) return;
   const pick = btn.dataset.quick;
   type = defaults.type;
+  onlyCoringa = pick === "coringa";
   for (const id of ["budget", "distance", "weight", "removable", "contranFilter"]) {
     byId(id).value = defaults[id];
   }
@@ -673,7 +701,8 @@ if (byId("activeFilterChips")) {
     const chip = event.target.closest("[data-clear-filter]");
     if (!chip) return;
     const key = chip.dataset.clearFilter;
-    if (key === "type") type = defaults.type;
+    if (key === "coringa") onlyCoringa = false;
+    else if (key === "type") type = defaults.type;
     else if (byId(key)) byId(key).value = defaults[key];
     syncURL();
     renderCatalog();
@@ -826,7 +855,7 @@ function renderKit() {
       <h3>${escapeHtml(item.name)}</h3>
       <p class="kit-why">${escapeHtml(item.why)}</p>
       <p class="price">${money.format(item.price)} <small>média no ML</small></p>
-      <a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="noopener">Ver oferta no Mercado Livre <span>↗</span></a>
+      <a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="sponsored noopener" data-track-origin="kit-essencial" data-track-label="${escapeHtml(item.name)}">Ver oferta no Mercado Livre <span>↗</span></a>
     </article>
   `,
     )

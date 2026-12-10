@@ -784,6 +784,35 @@ h3 {
   margin: 8px 0 10px;
 }
 
+.card-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.coringa-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  background: var(--purple);
+}
+
+.rating-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+.rating-pill small {
+  font-weight: 500;
+  color: #4d4b43;
+}
+
 .badge {
   font-size: 11px;
   font-weight: 700;
