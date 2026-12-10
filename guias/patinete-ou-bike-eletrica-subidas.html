@@ -7,16 +7,24 @@
   <meta name="description" content="Descubra quantos Watts por quilo (W/kg) você realmente precisa para subir ladeiras de patinete ou bicicleta elétrica sem perder força.">
   <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/patinete-ou-bike-eletrica-subidas.html">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
-  <link rel="stylesheet" href="../style.css?v=20261209d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css?v=20261210a">
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
-      <nav aria-label="Navegação principal">
-        <a href="../index.html#vitrine">Vitrine</a>
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
+        Menu ☰
+      </button>
+      <nav id="mainNav" aria-label="Navegação principal">
         <a href="../index.html#matchmaker">Matchmaker</a>
+        <a href="../index.html#vitrine">Vitrine</a>
         <a href="../index.html#kit-essencial">Kit essencial</a>
+        <a href="../index.html#guias">Guias</a>
+        <a href="../index.html#laboratorio">Calculadora</a>
         <a href="../index.html#alertas" class="nav-pill">Grupo de ofertas ↗</a>
       </nav>
     </div>
@@ -54,37 +62,65 @@
     </article>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <strong>↯ ROTA ELÉTRICA</strong>
-      <p>Cálculos estimados com base na potência nominal declarada nos anúncios.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+          <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
+          <p class="footer-note">Cálculos estimados com base na potência nominal declarada nos anúncios.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="../index.html#matchmaker">Seu perfil (Matchmaker)</a></li>
+            <li><a href="../index.html#vitrine">Vitrine de modelos</a></li>
+            <li><a href="../index.html#kit-essencial">Kit essencial</a></li>
+            <li><a href="../index.html#laboratorio">Calculadora de bateria</a></li>
+            <li><a href="../index.html#faq">Dúvidas frequentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Guias de escolha</h3>
+          <ul>
+            <li><a href="melhores-bikes-eletricas-sem-cnh.html">Bikes elétricas sem CNH</a></li>
+            <li><a href="foston-s09-pro-vs-honeywhale-m2-pro.html">Foston S09 Pro vs Honeywhale M2 Pro</a></li>
+            <li><a href="patinete-ou-bike-eletrica-subidas.html">Qual sobe melhor ladeiras?</a></li>
+            <li><a href="../index.html#alertas">Grupo de ofertas ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Rota Elétrica · Mobilidade elétrica sem chute de catálogo</span>
+        <a href="#" class="footer-top-link">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261209d"></script>
+  <script src="../produtos.js?v=20261210a"></script>
+  <script src="../calc.js?v=20261210a"></script>
   <script>
-    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const profile = { riderWeight: 75, terrain: 'hills', kwhPrice: 0.85 };
     const ranked = products
-      .map(p => ({ p, wKg: p.motorW / (75 + (p.weight || 35)) }))
-      .sort((a, b) => b.wKg - a.wKg)
+      .map(p => ({ p, m: calcMetrics(p, profile) }))
+      .sort((a, b) => b.m.wPerKg - a.m.wPerKg)
       .slice(0, 6);
 
-    document.getElementById('powerList').innerHTML = ranked.map(({ p, wKg }, i) => {
+    document.getElementById('powerList').innerHTML = ranked.map(({ p, m }, i) => {
       const img = p.imageUrl || ('../' + (p.fallbackImage || 'bike.webp'));
       return `
         <article class="product">
           <div class="product-photo ${p.imageUrl ? 'contain' : ''}">
-            <span class="match-pill">#${i + 1} · ${wKg.toFixed(1)} W/kg</span>
-            <img src="${img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${p.fallbackImage || 'bike.webp'}';">
+            <span class="match-pill">#${i + 1} · ${numberFmt.format(m.wPerKg)} W/kg</span>
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${escapeHtml(p.fallbackImage || 'bike.webp')}';">
           </div>
           <div class="product-body">
-            <p class="eyebrow">${p.type} · ${p.motor}</p>
-            <h3>${p.name}</h3>
-            <div class="badges-row">
-              <span class="badge ${p.contran === 'ciclomotor' ? 'badge-warn' : 'badge-ok'}">${p.contran === 'ciclomotor' ? 'Exige CNH/Placa' : 'Sem CNH/Placa'}</span>
-            </div>
+            <p class="eyebrow">${escapeHtml(p.type)} · ${escapeHtml(p.motor)}</p>
+            <h3>${escapeHtml(p.name)}</h3>
             <p class="price">${money.format(p.price)} <small>referência</small></p>
-            <a class="button lime" href="${p.url}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+            <div class="card-actions">
+              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+            </div>
           </div>
         </article>`;
     }).join('');

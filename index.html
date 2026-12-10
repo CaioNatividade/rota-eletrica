@@ -9,16 +9,22 @@
     content="Compare bicicletas e patinetes elétricos com cálculos reais de bateria (Wh), autonomia pelo seu peso, força em subidas (W/kg) e regras do CONTRAN.">
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
-  <link rel="stylesheet" href="style.css?v=20261209d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=20261210a">
 </head>
 
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a href="#" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
-      <nav aria-label="Navegação principal">
-        <a href="#vitrine">Vitrine</a>
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
+        Menu ☰
+      </button>
+      <nav id="mainNav" aria-label="Navegação principal">
         <a href="#matchmaker">Matchmaker</a>
+        <a href="#vitrine">Vitrine</a>
         <a href="#kit-essencial">Kit essencial</a>
         <a href="#guias">Guias</a>
         <a href="#laboratorio">Calculadora</a>
@@ -53,49 +59,45 @@
         <p>Os cards recalculam autonomia real, força em subidas (W/kg) e nota de compatibilidade na hora.</p>
       </div>
 
-      <div class="profile-grid">
-        <div class="profile-card">
-          <h3>1. Seus dados</h3>
-          <div class="profile-inputs">
-            <label>
-              Seu peso: <strong id="riderWeightText">75 kg</strong>
-              <input id="riderWeight" type="range" min="45" max="140" step="5" value="75">
-            </label>
-            <label>
-              Terreno principal
-              <select id="terrain">
-                <option value="flat">Plano / ciclovia</option>
-                <option value="mixed" selected>Misto (subidas leves)</option>
-                <option value="hills">Ladeiras fortes</option>
-              </select>
-            </label>
-            <label>
-              Tarifa de energia (R$/kWh)
-              <input id="kwhPrice" type="number" min="0.30" max="2.50" step="0.05" value="0.85">
-            </label>
+      <div class="profile-panel">
+        <div class="profile-panel-grid">
+          <div class="profile-field">
+            <label for="riderWeightInput" class="profile-field-label">1. Seu peso</label>
+            <div class="weight-row">
+              <div class="weight-input-wrap">
+                <input id="riderWeightInput" type="number" min="40" max="150" step="1" value="75" aria-label="Seu peso em kg">
+                <span>kg</span>
+              </div>
+              <input id="riderWeight" type="range" min="40" max="150" step="1" value="75" aria-label="Ajuste fino de peso em kg">
+            </div>
+          </div>
+
+          <div class="profile-field">
+            <span class="profile-field-label">2. Terreno</span>
+            <div id="terrainGroup" class="segmented segmented-full" role="group" aria-label="Terreno principal">
+              <button type="button" data-terrain="flat" aria-pressed="false">Plano</button>
+              <button type="button" data-terrain="mixed" aria-pressed="true">Misto</button>
+              <button type="button" data-terrain="hills" aria-pressed="false">Ladeiras</button>
+            </div>
+          </div>
+
+          <div class="profile-field">
+            <span class="profile-field-label">3. Foco principal</span>
+            <div id="focusGroup" class="segmented segmented-full" role="group" aria-label="Foco principal do ranking">
+              <button type="button" data-focus="balanced" aria-pressed="true">Equilibrado</button>
+              <button type="button" data-focus="autonomy" aria-pressed="false">Autonomia</button>
+              <button type="button" data-focus="power" aria-pressed="false">Potência</button>
+            </div>
           </div>
         </div>
 
-        <div class="profile-card">
-          <h3>2. O que você prioriza? <small>(peso 1 a 5)</small></h3>
-          <div class="priority-sliders">
-            <label>
-              Autonomia <output id="prioAutonomyText">4</output>
-              <input id="prioAutonomy" type="range" min="1" max="5" value="4">
-            </label>
-            <label>
-              Velocidade / Subida <output id="prioPowerText">3</output>
-              <input id="prioPower" type="range" min="1" max="5" value="3">
-            </label>
-            <label>
-              Leveza / Portabilidade <output id="prioWeightText">3</output>
-              <input id="prioWeight" type="range" min="1" max="5" value="3">
-            </label>
-            <label>
-              Menor Preço <output id="prioPriceText">4</output>
-              <input id="prioPrice" type="range" min="1" max="5" value="4">
-            </label>
-          </div>
+        <div class="profile-panel-foot">
+          <label for="kwhPrice">
+            Tarifa de energia:
+            <input id="kwhPrice" type="number" min="0.30" max="2.50" step="0.05" value="0.85">
+            <span>R$/kWh</span>
+          </label>
+          <span class="profile-foot-hint">Quanto custa 1 kWh na sua cidade — confira na conta de luz ou pesquise no Google.</span>
         </div>
       </div>
     </section>
@@ -111,71 +113,99 @@
 
       <p class="demo-banner">
         <strong>Aviso de transparência:</strong> Preços de referência levantados no Mercado Livre (sujeitos a alteração
-        na loja). O selo CONTRAN é informativo e baseado nas especificações declaradas no anúncio. Links ainda sem
+        na loja). As especificações são informativas e baseadas nos dados declarados no anúncio. Links ainda sem
         código de afiliado.
       </p>
 
-      <div class="filters">
-        <div id="types" aria-label="Tipo de veículo">
-          <button type="button" data-type="Todos" aria-pressed="true">Todos</button>
-          <button type="button" data-type="Bike elétrica" aria-pressed="false">Bikes</button>
-          <button type="button" data-type="Patinete elétrico" aria-pressed="false">Patinetes</button>
-        </div>
-
-        <label>Orçamento
-          <select id="budget">
-            <option value="99999">Qualquer valor</option>
-            <option value="3000">Até R$ 3.000</option>
-            <option value="5000">Até R$ 5.000</option>
-            <option value="7000">Até R$ 7.000</option>
-            <option value="9000">Até R$ 9.000</option>
-          </select>
-        </label>
-
-        <label>Autonomia real mín.
-          <select id="distance">
-            <option value="0">Qualquer distância</option>
-            <option value="20">20 km ou mais</option>
-            <option value="35">35 km ou mais</option>
-            <option value="50">50 km ou mais</option>
-          </select>
-        </label>
-
-        <label>Peso máximo
-          <select id="weight">
-            <option value="0">Qualquer peso</option>
-            <option value="20">Até 20 kg</option>
-            <option value="35">Até 35 kg</option>
-            <option value="45">Até 45 kg</option>
-          </select>
-        </label>
-
-        <label>Bateria removível
-          <select id="removable">
-            <option value="all">Tanto faz</option>
-            <option value="yes">Sim</option>
-          </select>
-        </label>
-
-        <label>Legislação (CONTRAN)
-          <select id="contranFilter">
-            <option value="all">Todas</option>
-            <option value="nocnh">Sem CNH / Sem placa</option>
-          </select>
-        </label>
-
-        <label>Ordenar por
-          <select id="sortBy">
-            <option value="match">Melhor Match (%)</option>
-            <option value="price-asc">Menor preço</option>
-            <option value="range-desc">Maior autonomia real</option>
-            <option value="power-desc">Mais força (W/kg)</option>
-          </select>
-        </label>
-
-        <button id="clear" type="button">Limpar</button>
+      <div id="profileSummary" class="profile-summary">
+        <span id="profileSummaryText">Calculado para <strong>75 kg</strong> · Terreno misto</span>
+        <a href="#matchmaker" class="profile-edit-link">Ajustar perfil ↑</a>
       </div>
 
+      <div class="filters-wrap">
+        <div class="filters-mobile-bar">
+          <button id="filtersToggle" type="button" class="filters-toggle" aria-expanded="false" aria-controls="filtersPanel">
+            Filtros <span id="activeFiltersBadge" class="filter-count-badge" hidden>0</span>
+          </button>
+          <div class="filters-mobile-sort">
+            <label for="sortByMobile" class="sr-only">Ordenar por</label>
+            <select id="sortByMobile" aria-label="Ordenar por">
+              <option value="match">Melhor Match (%)</option>
+              <option value="price-asc">Menor preço</option>
+              <option value="range-desc">Maior autonomia real</option>
+              <option value="power-desc">Mais força (W/kg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="filtersPanel" class="filters">
+          <div class="filters-top">
+            <div id="types" class="segmented" aria-label="Tipo de veículo">
+              <button type="button" data-type="Todos" aria-pressed="true">Todos</button>
+              <button type="button" data-type="Bike elétrica" aria-pressed="false">Bikes</button>
+              <button type="button" data-type="Patinete elétrico" aria-pressed="false">Patinetes</button>
+            </div>
+
+            <div class="filters-top-right">
+              <label class="desktop-sort">Ordenar por
+                <select id="sortBy">
+                  <option value="match">Melhor Match (%)</option>
+                  <option value="price-asc">Menor preço</option>
+                  <option value="range-desc">Maior autonomia real</option>
+                  <option value="power-desc">Mais força (W/kg)</option>
+                </select>
+              </label>
+              <button id="clear" type="button">Limpar</button>
+            </div>
+          </div>
+
+          <div class="filters-grid">
+            <label>Orçamento
+              <select id="budget">
+                <option value="99999">Qualquer valor</option>
+                <option value="3000">Até R$ 3.000</option>
+                <option value="5000">Até R$ 5.000</option>
+                <option value="7000">Até R$ 7.000</option>
+                <option value="9000">Até R$ 9.000</option>
+              </select>
+            </label>
+
+            <label>Autonomia mín.
+              <select id="distance">
+                <option value="0">Qualquer distância</option>
+                <option value="20">20 km ou mais</option>
+                <option value="35">35 km ou mais</option>
+                <option value="50">50 km ou mais</option>
+              </select>
+            </label>
+
+            <label>Peso máximo
+              <select id="weight">
+                <option value="0">Qualquer peso</option>
+                <option value="20">Até 20 kg</option>
+                <option value="35">Até 35 kg</option>
+                <option value="45">Até 45 kg</option>
+              </select>
+            </label>
+
+            <label>Bateria removível
+              <select id="removable">
+                <option value="all">Tanto faz</option>
+                <option value="yes">Sim</option>
+              </select>
+            </label>
+
+            <label>CONTRAN
+              <select id="contranFilter">
+                <option value="all">Todas</option>
+                <option value="nocnh">Sem CNH / Sem placa</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="activeFilterChips" class="active-filter-chips" hidden></div>
       <p id="count" aria-live="polite" class="caption"></p>
       <div id="catalog" class="catalog"></div>
     </section>
@@ -257,6 +287,7 @@
         <div class="battery" aria-hidden="true"><span id="charge"></span></div>
         <div id="energy" aria-live="polite"></div>
         <p id="chargeCost" class="calc-cost"></p>
+        <p id="labTariffNote" class="lab-tariff-note"></p>
         <details open>
           <summary>Como isso vira quilômetros?</summary>
           <p id="range"></p>
@@ -265,11 +296,71 @@
         </details>
       </div>
     </section>
+
+    <section id="faq" class="faq-section">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">TIRE SUAS DÚVIDAS ANTES DE COMPRAR</p>
+          <h2>Dúvidas frequentes<span>.</span></h2>
+        </div>
+        <p>O que você precisa saber sobre lei, fiscalização na prática, autonomia e cuidados no dia a dia.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Patinete elétrico potente precisa mesmo de CNH e placa? Como é a fiscalização na prática?</summary>
+          <div class="faq-answer">
+            <p>Na letra da <strong>Resolução CONTRAN nº 996/2023</strong>, patinetes de até <strong>1.000 W</strong> e <strong>32 km/h</strong> são <em>autopropelidos</em> e não exigem CNH nem placa. Modelos acima disso (como patinetes de 1.500 W ou 45 km/h) passam a ser enquadrados na teoria como ciclomotores.</p>
+            <p><strong>Na prática do dia a dia:</strong> não existe estrutura de emplacamento nem fiscalização de placa em patinetes elétricos no Brasil. Para rodar tranquilo em ciclovias, ruas e áreas compartilhadas, o mais importante é <strong>respeitar os limites de velocidade da via</strong> (até 25–32 km/h em ciclovias e ritmo de caminhada perto de pedestres), manter o farol ligado à noite e usar capacete.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Qual a diferença entre bike elétrica, autopropelido e ciclomotor?</summary>
+          <div class="faq-answer">
+            <p><strong>Bicicleta elétrica:</strong> tem motor de até 1.000 W, assistência limitada a 32 km/h e funciona por pedal assistido (sem acelerador independente). Dispensa CNH e placa.</p>
+            <p><strong>Autopropelido:</strong> patinetes, monociclos e modelos compactos de até 1.000 W, até 32 km/h, largura máxima de 70 cm e entre-eixos de até 130 cm. Também dispensa CNH e placa.</p>
+            <p><strong>Ciclomotor:</strong> qualquer veículo acima de 1.000 W ou 32 km/h. Pela norma exige CNH A ou ACC, emplacamento e não pode circular em ciclovias ou calçadas.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Por que a autonomia calculada no site é menor que a do anúncio?</summary>
+          <div class="faq-answer">
+            <p>As fabricantes medem a autonomia em pista plana, com piloto leve (~60 kg), sem vento e no modo mais econômico. Aqui nós calculamos considerando <strong>85% da energia útil da bateria</strong>, somamos o seu peso ao do veículo e ajustamos o consumo pelo terreno e pelo tipo de tração (pedal assistido rende bem mais que acelerador puro).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Posso andar na chuva com bike ou patinete elétrico?</summary>
+          <div class="faq-answer">
+            <p>A maioria dos modelos tem proteção básica contra respingos (como IPX4 ou IP54), o que aguenta garoa leve e asfalto úmido. Porém, <strong>evite atravessar poças fundas</strong>, enxurradas e nunca lave o veículo com jato de alta pressão direto no motor, painel ou compartimento da bateria.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bateria removível faz muita diferença? Quanto gasta na conta de luz?</summary>
+          <div class="faq-answer">
+            <p>Se você mora em apartamento sem tomada na garagem ou não quer carregar o veículo inteiro pela escada/elevador, a <strong>bateria removível</strong> facilita muito a rotina. Já o gasto elétrico é baixíssimo: na maioria dos modelos, uma recarga completa custa entre <strong>R$ 0,35 e R$ 1,20</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Quais equipamentos são obrigatórios e recomendados?</summary>
+          <div class="faq-answer">
+            <p>Pela norma do CONTRAN, bikes e autopropelidos devem ter <strong>campainha, sinalização noturna (dianteira, traseira e lateral) e velocímetro</strong> (bikes também pedem retrovisor esquerdo). Para segurança contra quedas e furtos, vale incluir um bom <strong>capacete</strong> e uma <strong>trava U-Lock</strong> — você encontra os principais itens na seção <a href="#kit-essencial">Kit essencial</a>.</p>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <div id="compareBar" class="compare-bar" hidden>
     <div class="wrap compare-bar-inner">
-      <div id="compareChips" class="compare-chips"></div>
+      <div class="compare-bar-left">
+        <div id="compareChips" class="compare-chips"></div>
+        <span id="compareMsg" class="compare-msg" role="status" aria-live="polite"></span>
+      </div>
       <div class="compare-bar-actions">
         <button id="openCompare" type="button" class="button lime">Comparar selecionados</button>
         <button id="clearCompare" type="button" class="button">Limpar</button>
@@ -288,16 +379,47 @@
     <div id="compareTableWrap" class="compare-table-wrap"></div>
   </dialog>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <strong>↯ ROTA ELÉTRICA</strong>
-      <p>Comparador independente de mobilidade elétrica. Preços, especificações e disponibilidade devem ser confirmados
-        no anúncio oficial antes da compra.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+          <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
+          <p class="footer-note">Preços, especificações e disponibilidade devem ser confirmados no anúncio oficial antes da compra.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="#matchmaker">Seu perfil (Matchmaker)</a></li>
+            <li><a href="#vitrine">Vitrine de modelos</a></li>
+            <li><a href="#kit-essencial">Kit essencial</a></li>
+            <li><a href="#laboratorio">Calculadora de bateria</a></li>
+            <li><a href="#faq">Dúvidas frequentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Guias de escolha</h3>
+          <ul>
+            <li><a href="guias/melhores-bikes-eletricas-sem-cnh.html">Bikes elétricas sem CNH</a></li>
+            <li><a href="guias/foston-s09-pro-vs-honeywhale-m2-pro.html">Foston S09 Pro vs Honeywhale M2 Pro</a></li>
+            <li><a href="guias/patinete-ou-bike-eletrica-subidas.html">Qual sobe melhor ladeiras?</a></li>
+            <li><a href="#alertas">Grupo de ofertas ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Rota Elétrica · Mobilidade elétrica sem chute de catálogo</span>
+        <a href="#" class="footer-top-link">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="produtos.js?v=20261209d"></script>
-  <script src="app.js?v=20261209d"></script>
+  <script src="produtos.js?v=20261210a"></script>
+  <script src="calc.js?v=20261210a"></script>
+  <script src="app.js?v=20261210a"></script>
 </body>
 
 </html>

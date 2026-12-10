@@ -5,18 +5,6 @@ const CONFIG = {
 };
 
 const byId = (id) => document.getElementById(id);
-const money = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  maximumFractionDigits: 0,
-});
-const moneyCent = new Intl.NumberFormat("pt-BR", {
-  style: "currency",
-  currency: "BRL",
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
-const numberFmt = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 });
 
 const defaults = {
   type: "Todos",
@@ -27,6 +15,27 @@ const defaults = {
   contranFilter: "all",
   sortBy: "match",
 };
+
+const TERRAIN_LABELS = {
+  flat: "Terreno plano",
+  mixed: "Terreno misto",
+  hills: "Ladeiras fortes",
+};
+
+const FOCUS_PRESETS = {
+  balanced: { prioAutonomy: 4, prioPower: 3, prioWeight: 3, prioPrice: 4 },
+  autonomy: { prioAutonomy: 5, prioPower: 2, prioWeight: 2, prioPrice: 2 },
+  power: { prioAutonomy: 2, prioPower: 5, prioWeight: 2, prioPrice: 2 },
+};
+
+const FOCUS_LABELS = {
+  balanced: "Equilibrado",
+  autonomy: "Foco em autonomia",
+  power: "Foco em potência",
+};
+
+let currentTerrain = "mixed";
+let currentFocus = "balanced";
 
 const params = new URLSearchParams(location.search);
 let type = ["Todos", "Bike elétrica", "Patinete elétrico"].includes(
@@ -50,125 +59,30 @@ for (const id of [
   }
 }
 
-let compareIds = [];
+if (byId("sortByMobile")) {
+  byId("sortByMobile").value = byId("sortBy").value;
+}
+
+const initialCompareParam = params.get("compare");
+let compareIds = initialCompareParam
+  ? initialCompareParam
+      .split(",")
+      .filter((id) => products.some((p) => p.id === id))
+      .slice(0, 3)
+  : [];
+
+let compareMsgTimer = null;
 
 function getProfile() {
+  const rawWeight = Number(byId("riderWeightInput")?.value ?? byId("riderWeight").value);
+  const riderWeight = Math.min(180, Math.max(30, rawWeight || 75));
+  const preset = FOCUS_PRESETS[currentFocus] || FOCUS_PRESETS.balanced;
   return {
-    riderWeight: Number(byId("riderWeight").value) || 75,
-    terrain: byId("terrain").value || "mixed",
+    riderWeight,
+    terrain: currentTerrain,
+    focus: currentFocus,
     kwhPrice: Math.max(0.1, Number(byId("kwhPrice").value) || 0.85),
-    prioAutonomy: Number(byId("prioAutonomy").value) || 4,
-    prioPower: Number(byId("prioPower").value) || 3,
-    prioWeight: Number(byId("prioWeight").value) || 3,
-    prioPrice: Number(byId("prioPrice").value) || 4,
-  };
-}
-
-function calcMetrics(product, profile) {
-  const vehicleWeight = product.weight || 35;
-  const totalWeight = profile.riderWeight + vehicleWeight;
-
-  let baseWhKm = 14.0;
-  if (product.mode === "pas") baseWhKm = 9.5;
-  else if (product.mode === "throttle") baseWhKm = 15.5;
-
-  const terrainFactor =
-    profile.terrain === "flat"
-      ? 0.85
-      : profile.terrain === "hills"
-        ? 1.32
-        : 1.0;
-  const weightFactor = 0.65 + 0.35 * (totalWeight / 105);
-  const whPerKm = baseWhKm * terrainFactor * weightFactor;
-
-  const usableWh = product.energyWh * 0.85;
-  const realRange = Math.max(5, Math.round(usableWh / whPerKm));
-
-  const wPerKg = product.motorW / totalWeight;
-  let hillLabel = "Melhor no plano";
-  if (wPerKg >= 8.5) hillLabel = "Forte em ladeiras";
-  else if (wPerKg >= 5.0) hillLabel = "Subidas médias";
-
-  const chargeCost = (product.energyWh / 1000) * 1.15 * profile.kwhPrice;
-  const costPerKm = chargeCost / realRange;
-
-  return {
-    realRange,
-    wPerKg,
-    hillLabel,
-    chargeCost,
-    costPerKm,
-    whPerReal: product.energyWh / product.price,
-  };
-}
-
-function computeMatchScores(itemsWithMetrics, profile) {
-  const ranges = itemsWithMetrics.map((x) => x.metrics.realRange);
-  const powers = itemsWithMetrics.map((x) => x.metrics.wPerKg);
-  const prices = itemsWithMetrics.map((x) => x.product.price);
-  const weights = itemsWithMetrics
-    .filter((x) => x.product.weight !== null)
-    .map((x) => x.product.weight);
-
-  const minMax = (arr) => ({ min: Math.min(...arr), max: Math.max(...arr) });
-  const rMM = minMax(ranges);
-  const pMM = minMax(powers);
-  const prMM = minMax(prices);
-  const wMM = weights.length ? minMax(weights) : { min: 13, max: 51 };
-
-  const norm = (val, mm, invert = false) => {
-    if (mm.max === mm.min) return 0.5;
-    const ratio = (val - mm.min) / (mm.max - mm.min);
-    return invert ? 1 - ratio : ratio;
-  };
-
-  const totalPrio =
-    profile.prioAutonomy +
-    profile.prioPower +
-    profile.prioWeight +
-    profile.prioPrice;
-
-  return itemsWithMetrics.map((entry) => {
-    const { product, metrics } = entry;
-    const sAuto = norm(metrics.realRange, rMM, false);
-    const sPower = norm(metrics.wPerKg, pMM, false);
-    const sWeight =
-      product.weight !== null ? norm(product.weight, wMM, true) : 0.45;
-    const sPrice = norm(product.price, prMM, true);
-
-    const score01 =
-      (sAuto * profile.prioAutonomy +
-        sPower * profile.prioPower +
-        sWeight * profile.prioWeight +
-        sPrice * profile.prioPrice) /
-      totalPrio;
-
-    return {
-      ...entry,
-      matchScore: Math.round(score01 * 100),
-    };
-  });
-}
-
-function getContranBadge(contran) {
-  if (contran === "bike") {
-    return {
-      text: "CONTRAN 996: Bike Elétrica (Sem CNH/Placa)",
-      cls: "badge-ok",
-      isFree: true,
-    };
-  }
-  if (contran === "autopropelido") {
-    return {
-      text: "CONTRAN 996: Autopropelido (Sem CNH/Placa)",
-      cls: "badge-ok",
-      isFree: true,
-    };
-  }
-  return {
-    text: "Ciclomotor: Exige CNH/ACC e Placa",
-    cls: "badge-warn",
-    isFree: false,
+    ...preset,
   };
 }
 
@@ -177,6 +91,16 @@ function updateButtons() {
     .querySelectorAll("button")
     .forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.type === type));
+    });
+}
+
+function updateCompareButtons() {
+  byId("catalog")
+    .querySelectorAll("[data-compare]")
+    .forEach((btn) => {
+      const isCompared = compareIds.includes(btn.dataset.compare);
+      btn.setAttribute("aria-pressed", String(isCompared));
+      btn.textContent = isCompared ? "✓ Comparar" : "+ Comparar";
     });
 }
 
@@ -195,25 +119,88 @@ function syncURL() {
     if (value === defaults[id]) url.searchParams.delete(id);
     else url.searchParams.set(id, value);
   }
+  if (compareIds.length) {
+    url.searchParams.set("compare", compareIds.join(","));
+  } else {
+    url.searchParams.delete("compare");
+  }
   history.replaceState(null, "", url);
 }
 
 function updateProfileLabels() {
-  byId("riderWeightText").textContent = byId("riderWeight").value + " kg";
-  byId("prioAutonomyText").textContent = byId("prioAutonomy").value;
-  byId("prioPowerText").textContent = byId("prioPower").value;
-  byId("prioWeightText").textContent = byId("prioWeight").value;
-  byId("prioPriceText").textContent = byId("prioPrice").value;
+  const profile = getProfile();
+  byId("terrainGroup")
+    ?.querySelectorAll("button")
+    .forEach((btn) => {
+      btn.setAttribute(
+        "aria-pressed",
+        String(btn.dataset.terrain === currentTerrain),
+      );
+    });
+
+  byId("focusGroup")
+    ?.querySelectorAll("button")
+    .forEach((btn) => {
+      btn.setAttribute(
+        "aria-pressed",
+        String(btn.dataset.focus === currentFocus),
+      );
+    });
+
+  const summary = byId("profileSummaryText");
+  if (summary) {
+    summary.innerHTML = `Calculado para <strong>${profile.riderWeight} kg</strong> · ${TERRAIN_LABELS[profile.terrain] || "Terreno misto"} · ${FOCUS_LABELS[profile.focus] || "Equilibrado"} · ${moneyCent.format(profile.kwhPrice)}/kWh`;
+  }
 }
 
-function escapeHtml(str) {
-  return String(str).replace(
-    /[&<>"']/g,
-    (s) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        s
-      ],
-  );
+function renderActiveFilterChips() {
+  const chipsContainer = byId("activeFilterChips");
+  const badge = byId("activeFiltersBadge");
+  const active = [];
+
+  if (type !== defaults.type) {
+    active.push({ key: "type", label: type });
+  }
+  if (byId("budget").value !== defaults.budget) {
+    const opt = byId("budget").selectedOptions[0]?.textContent;
+    active.push({ key: "budget", label: opt });
+  }
+  if (byId("distance").value !== defaults.distance) {
+    const opt = byId("distance").selectedOptions[0]?.textContent;
+    active.push({ key: "distance", label: `Autonomia: ${opt}` });
+  }
+  if (byId("weight").value !== defaults.weight) {
+    const opt = byId("weight").selectedOptions[0]?.textContent;
+    active.push({ key: "weight", label: `Peso: ${opt}` });
+  }
+  if (byId("removable").value !== defaults.removable) {
+    active.push({ key: "removable", label: "Bateria removível" });
+  }
+  if (byId("contranFilter").value !== defaults.contranFilter) {
+    active.push({ key: "contranFilter", label: "Sem CNH / Sem placa" });
+  }
+
+  if (badge) {
+    badge.textContent = String(active.length);
+    badge.hidden = active.length === 0;
+  }
+
+  if (!chipsContainer) return;
+  if (!active.length) {
+    chipsContainer.hidden = true;
+    chipsContainer.innerHTML = "";
+    return;
+  }
+
+  chipsContainer.hidden = false;
+  chipsContainer.innerHTML =
+    active
+      .map(
+        (f) =>
+          `<button type="button" class="filter-chip" data-clear-filter="${escapeHtml(f.key)}" aria-label="Remover filtro ${escapeHtml(f.label)}">${escapeHtml(f.label)} <span aria-hidden="true">✕</span></button>`,
+      )
+      .join("") +
+    `<button type="button" class="filter-chip-clear" data-clear-all="true">Limpar tudo</button>`;
 }
 
 function renderCatalog() {
@@ -233,17 +220,24 @@ function renderCatalog() {
     profile,
   );
 
+  let hiddenNoWeight = 0;
+
   const items = enrichedAll.filter(({ product, metrics }) => {
     const contranOk =
       contranFilter === "all" || product.contran !== "ciclomotor";
-    return (
+    const baseMatch =
       (type === "Todos" || product.type === type) &&
       product.price <= budget &&
       (!distance || metrics.realRange >= distance) &&
-      (!weight || (product.weight !== null && product.weight <= weight)) &&
       (removable !== "yes" || product.removable === true) &&
-      contranOk
-    );
+      contranOk;
+
+    if (!baseMatch) return false;
+    if (weight && product.weight === null) {
+      hiddenNoWeight += 1;
+      return false;
+    }
+    return !weight || product.weight <= weight;
   });
 
   items.sort((a, b) => {
@@ -254,23 +248,32 @@ function renderCatalog() {
     return b.matchScore - a.matchScore;
   });
 
-  byId("count").textContent =
+  const countText =
     (items.length === 1
       ? "1 opção encontrada"
       : `${items.length} opções encontradas`) +
-    ` · calculado para ${profile.riderWeight} kg`;
+    ` · calculado para ${profile.riderWeight} kg` +
+    (hiddenNoWeight
+      ? ` · ${hiddenNoWeight} sem peso informado oculto${hiddenNoWeight > 1 ? "s" : ""}`
+      : "");
+  byId("count").textContent = countText;
 
   byId("catalog").innerHTML =
     items
       .map(({ product, metrics, matchScore }) => {
-        const contran = getContranBadge(product.contran);
         const isCompared = compareIds.includes(product.id);
         const imgSrc = product.imageUrl || product.fallbackImage || "bike.webp";
         const isExternal = Boolean(product.imageUrl);
+        const matchLabel =
+          matchScore >= 90
+            ? "Top Match"
+            : matchScore >= 78
+              ? "Ótimo Match"
+              : "Match";
 
         const photoHtml = `
       <div class="product-photo ${isExternal ? "contain" : ""}">
-        <span class="match-pill">Match ${matchScore}%</span>
+        <span class="match-pill" title="Compatibilidade calculada para o seu perfil">${matchLabel} ${matchScore}%</span>
         <img src="${escapeHtml(imgSrc)}" alt="Foto ilustrativa de ${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer"
           onerror="this.onerror=null;this.src='${escapeHtml(product.fallbackImage || "bike.webp")}';this.parentElement.classList.remove('contain');">
       </div>
@@ -286,9 +289,8 @@ function renderCatalog() {
         <div class="product-body">
           <p class="eyebrow">${escapeHtml(product.type)} · ${product.energyWh} Wh</p>
           <h3>${escapeHtml(product.name)}</h3>
-          <div class="badges-row">
-            <span class="badge ${contran.cls}">${contran.text}</span>
-          </div>
+
+          <p class="price">${money.format(product.price)} <small>referência</small></p>
 
           <div class="calc-strip" title="Cálculos baseados no seu perfil de peso e terreno">
             <div>
@@ -306,24 +308,20 @@ function renderCatalog() {
           </div>
 
           <p class="specs">
-            <span>Autonomia fábrica: <strong>${escapeHtml(product.autonomy)}</strong></span>
             <span>Motor: ${escapeHtml(product.motor)} · Máx: ${escapeHtml(product.speed)}</span>
-            <span>Bateria: ${product.voltage} V / ${product.capacity.toLocaleString("pt-BR")} Ah (${escapeHtml(product.energy)})</span>
-            <span>Peso / carga: ${escapeHtml(product.weightload)}</span>
+            <span>Bateria: ${product.voltage} V / ${product.capacity.toLocaleString("pt-BR")} Ah · Peso/carga: ${escapeHtml(product.weightload)}</span>
           </p>
 
           <details class="product-details">
             <summary>Mais especificações e custo/km</summary>
             <p>
+              Autonomia fábrica: <strong>${escapeHtml(product.autonomy)}</strong><br>
               Rodas: ${escapeHtml(product.wheels)}<br>
               Freios: ${escapeHtml(product.brakes)}<br>
               Suspensão: ${escapeHtml(product.suspension)}<br>
               Custo estimado por km: <strong>${moneyCent.format(metrics.costPerKm)}/km</strong>
             </p>
           </details>
-
-          <p class="price">${money.format(product.price)} <small>referência</small></p>
-          <p class="price-note">Confira preço atualizado e estoque no anúncio.</p>
 
           <div class="card-actions">
             <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
@@ -345,16 +343,35 @@ function renderCatalog() {
   const emptyClear = byId("empty-clear");
   if (emptyClear) emptyClear.addEventListener("click", clearFilters);
   updateButtons();
+  renderActiveFilterChips();
+}
+
+function showCompareMessage(msg) {
+  const el = byId("compareMsg");
+  if (!el) return;
+  el.textContent = msg;
+  clearTimeout(compareMsgTimer);
+  if (msg) {
+    compareMsgTimer = setTimeout(() => {
+      el.textContent = "";
+    }, 3500);
+  }
 }
 
 function renderCompareBar() {
   const bar = byId("compareBar");
   const chips = byId("compareChips");
+  const openBtn = byId("openCompare");
+
   if (!compareIds.length) {
     bar.hidden = true;
+    document.body.classList.remove("has-compare-bar");
+    showCompareMessage("");
     return;
   }
+
   bar.hidden = false;
+  document.body.classList.add("has-compare-bar");
   chips.innerHTML = compareIds
     .map((id) => {
       const p = products.find((item) => item.id === id);
@@ -362,8 +379,14 @@ function renderCompareBar() {
       return `<span class="compare-chip">${escapeHtml(p.name)} <button type="button" data-remove-compare="${escapeHtml(id)}" aria-label="Remover ${escapeHtml(p.name)}">✕</button></span>`;
     })
     .join("");
-  byId("openCompare").textContent = `Comparar (${compareIds.length}/3)`;
-  byId("openCompare").disabled = compareIds.length < 2;
+
+  if (compareIds.length < 2) {
+    openBtn.textContent = "Selecione +1 para comparar";
+    openBtn.disabled = true;
+  } else {
+    openBtn.textContent = `Comparar (${compareIds.length}/3)`;
+    openBtn.disabled = false;
+  }
 }
 
 function openCompareModal() {
@@ -391,7 +414,7 @@ function openCompareModal() {
     },
     {
       label: "Categoria / CONTRAN 996",
-      render: (s) => getContranBadge(s.product.contran).text,
+      render: (s) => getContranBadge(s.product.contran, false).text,
     },
     {
       label: "Energia da bateria",
@@ -474,6 +497,7 @@ function clearFilters() {
   ]) {
     byId(id).value = defaults[id];
   }
+  if (byId("sortByMobile")) byId("sortByMobile").value = defaults.sortBy;
   syncURL();
   renderCatalog();
 }
@@ -524,6 +548,12 @@ function renderBattery() {
   byId("energy").textContent = numberFmt.format(energy) + " Wh nominais";
   byId("chargeCost").textContent =
     `Custo estimado por carga completa: ${moneyCent.format(chargeCost)} (${moneyCent.format(chargeCost / estRange)}/km)`;
+
+  const tariffNote = byId("labTariffNote");
+  if (tariffNote) {
+    tariffNote.innerHTML = `Tarifa usada: <strong>${moneyCent.format(kwhPrice)}/kWh</strong> (<a href="#matchmaker">alterar no perfil ↑</a>)`;
+  }
+
   byId("range").textContent =
     `${voltage} V × ${capacity} Ah = ${numberFmt.format(energy)} Wh nominais. Usando 85% dessa energia (${numberFmt.format(energy * 0.85)} Wh úteis) e consumo de ${consumption} Wh/km, a autonomia estimada é de aproximadamente ${numberFmt.format(estRange)} km.`;
 }
@@ -547,26 +577,119 @@ for (const id of [
   "sortBy",
 ]) {
   byId(id).addEventListener("change", () => {
+    if (id === "sortBy" && byId("sortByMobile")) {
+      byId("sortByMobile").value = byId("sortBy").value;
+    }
     syncURL();
     renderCatalog();
   });
 }
 
-for (const id of [
-  "riderWeight",
-  "terrain",
-  "kwhPrice",
-  "prioAutonomy",
-  "prioPower",
-  "prioWeight",
-  "prioPrice",
-]) {
-  byId(id).addEventListener("input", () => {
-    updateProfileLabels();
+if (byId("sortByMobile")) {
+  byId("sortByMobile").addEventListener("change", () => {
+    byId("sortBy").value = byId("sortByMobile").value;
+    syncURL();
     renderCatalog();
-    renderBattery();
   });
 }
+
+if (byId("filtersToggle") && byId("filtersPanel")) {
+  byId("filtersToggle").addEventListener("click", () => {
+    const isOpen = byId("filtersPanel").classList.toggle("open");
+    byId("filtersToggle").setAttribute("aria-expanded", String(isOpen));
+  });
+}
+
+if (byId("activeFilterChips")) {
+  byId("activeFilterChips").addEventListener("click", (event) => {
+    const clearAllBtn = event.target.closest("[data-clear-all]");
+    if (clearAllBtn) {
+      clearFilters();
+      return;
+    }
+    const chip = event.target.closest("[data-clear-filter]");
+    if (!chip) return;
+    const key = chip.dataset.clearFilter;
+    if (key === "type") type = defaults.type;
+    else if (byId(key)) byId(key).value = defaults[key];
+    syncURL();
+    renderCatalog();
+  });
+}
+
+const weightInput = byId("riderWeightInput");
+const weightSlider = byId("riderWeight");
+
+function selectAllOnFocus(input) {
+  if (!input) return;
+  let justFocused = false;
+  input.addEventListener("focus", () => {
+    justFocused = true;
+    input.select();
+  });
+  input.addEventListener("mouseup", (event) => {
+    if (justFocused) {
+      event.preventDefault();
+      justFocused = false;
+    }
+  });
+}
+
+selectAllOnFocus(weightInput);
+selectAllOnFocus(byId("kwhPrice"));
+
+function applyProfileChange() {
+  updateProfileLabels();
+  renderCatalog();
+  renderBattery();
+}
+
+weightInput.addEventListener("input", () => {
+  const val = Number(weightInput.value);
+  if (val >= 40 && val <= 150) {
+    weightSlider.value = String(Math.round(val));
+  }
+  applyProfileChange();
+});
+
+weightInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    const clamped = Math.min(180, Math.max(30, Number(weightInput.value) || 75));
+    weightInput.value = String(clamped);
+    weightSlider.value = String(Math.min(150, Math.max(40, Math.round(clamped))));
+    applyProfileChange();
+    weightInput.blur();
+  }
+});
+
+weightInput.addEventListener("blur", () => {
+  const clamped = Math.min(180, Math.max(30, Number(weightInput.value) || 75));
+  weightInput.value = String(clamped);
+  weightSlider.value = String(Math.min(150, Math.max(40, Math.round(clamped))));
+  applyProfileChange();
+});
+
+weightSlider.addEventListener("input", () => {
+  weightInput.value = weightSlider.value;
+  applyProfileChange();
+});
+
+byId("terrainGroup").addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-terrain]");
+  if (!btn) return;
+  currentTerrain = btn.dataset.terrain;
+  applyProfileChange();
+});
+
+byId("focusGroup").addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-focus]");
+  if (!btn) return;
+  currentFocus = btn.dataset.focus;
+  applyProfileChange();
+});
+
+byId("kwhPrice").addEventListener("input", applyProfileChange);
 
 byId("catalog").addEventListener("click", (event) => {
   const btn = event.target.closest("[data-compare]");
@@ -574,12 +697,18 @@ byId("catalog").addEventListener("click", (event) => {
   const id = btn.dataset.compare;
   if (compareIds.includes(id)) {
     compareIds = compareIds.filter((item) => item !== id);
+    showCompareMessage("");
   } else if (compareIds.length < 3) {
     compareIds = [...compareIds, id];
+    showCompareMessage("");
   } else {
-    compareIds = [...compareIds.slice(1), id];
+    showCompareMessage(
+      "Máximo de 3 modelos. Remova um para adicionar outro.",
+    );
+    return;
   }
-  renderCatalog();
+  syncURL();
+  updateCompareButtons();
   renderCompareBar();
 });
 
@@ -588,13 +717,17 @@ byId("compareChips").addEventListener("click", (event) => {
   if (!btn) return;
   const id = btn.dataset.removeCompare;
   compareIds = compareIds.filter((item) => item !== id);
-  renderCatalog();
+  showCompareMessage("");
+  syncURL();
+  updateCompareButtons();
   renderCompareBar();
 });
 
 byId("clearCompare").addEventListener("click", () => {
   compareIds = [];
-  renderCatalog();
+  showCompareMessage("");
+  syncURL();
+  updateCompareButtons();
   renderCompareBar();
 });
 
@@ -602,6 +735,11 @@ byId("openCompare").addEventListener("click", openCompareModal);
 byId("closeCompare").addEventListener("click", () =>
   byId("compareModal").close(),
 );
+byId("compareModal").addEventListener("click", (event) => {
+  if (event.target === byId("compareModal")) {
+    byId("compareModal").close();
+  }
+});
 
 for (const id of ["voltage", "capacity", "consumption"]) {
   byId(id).addEventListener("input", renderBattery);

@@ -7,16 +7,24 @@
   <meta name="description" content="Comparativo técnico real entre Foston S09 Pro e Honeywhale M2 Pro: bateria em Wh, autonomia real, força em subidas (W/kg), pneus, suspensão e preço.">
   <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/foston-s09-pro-vs-honeywhale-m2-pro.html">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
-  <link rel="stylesheet" href="../style.css?v=20261209d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css?v=20261210a">
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
-      <nav aria-label="Navegação principal">
-        <a href="../index.html#vitrine">Vitrine</a>
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
+        Menu ☰
+      </button>
+      <nav id="mainNav" aria-label="Navegação principal">
         <a href="../index.html#matchmaker">Matchmaker</a>
+        <a href="../index.html#vitrine">Vitrine</a>
         <a href="../index.html#kit-essencial">Kit essencial</a>
+        <a href="../index.html#guias">Guias</a>
+        <a href="../index.html#laboratorio">Calculadora</a>
         <a href="../index.html#alertas" class="nav-pill">Grupo de ofertas ↗</a>
       </nav>
     </div>
@@ -64,38 +72,65 @@
     </article>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <strong>↯ ROTA ELÉTRICA</strong>
-      <p>Comparativo técnico independente. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+          <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
+          <p class="footer-note">Comparativo técnico independente. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="../index.html#matchmaker">Seu perfil (Matchmaker)</a></li>
+            <li><a href="../index.html#vitrine">Vitrine de modelos</a></li>
+            <li><a href="../index.html#kit-essencial">Kit essencial</a></li>
+            <li><a href="../index.html#laboratorio">Calculadora de bateria</a></li>
+            <li><a href="../index.html#faq">Dúvidas frequentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Guias de escolha</h3>
+          <ul>
+            <li><a href="melhores-bikes-eletricas-sem-cnh.html">Bikes elétricas sem CNH</a></li>
+            <li><a href="foston-s09-pro-vs-honeywhale-m2-pro.html">Foston S09 Pro vs Honeywhale M2 Pro</a></li>
+            <li><a href="patinete-ou-bike-eletrica-subidas.html">Qual sobe melhor ladeiras?</a></li>
+            <li><a href="../index.html#alertas">Grupo de ofertas ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Rota Elétrica · Mobilidade elétrica sem chute de catálogo</span>
+        <a href="#" class="footer-top-link">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261209d"></script>
+  <script src="../produtos.js?v=20261210a"></script>
+  <script src="../calc.js?v=20261210a"></script>
   <script>
-    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     const a = products.find(p => p.id === 'foston-s09-pro');
     const b = products.find(p => p.id === 'honeywhale-m2-pro');
+    const profile = { riderWeight: 75, terrain: 'mixed', kwhPrice: 0.85 };
     if (a && b) {
-      const rangeA = Math.round((a.energyWh * 0.85) / 15.5);
-      const rangeB = Math.round((b.energyWh * 0.85) / 15.5);
-      const wA = (a.motorW / (75 + a.weight)).toFixed(1);
-      const wB = (b.motorW / (75 + b.weight)).toFixed(1);
+      const mA = calcMetrics(a, profile);
+      const mB = calcMetrics(b, profile);
       document.getElementById('duelTable').innerHTML = `
         <table class="compare-table">
           <thead>
-            <tr><th>Critério</th><th>${a.name}</th><th>${b.name}</th></tr>
+            <tr><th>Critério</th><th>${escapeHtml(a.name)}</th><th>${escapeHtml(b.name)}</th></tr>
           </thead>
           <tbody>
             <tr><th>Preço de referência</th><td class="${a.price <= b.price ? 'best' : ''}">${money.format(a.price)}</td><td class="${b.price < a.price ? 'best' : ''}">${money.format(b.price)}</td></tr>
             <tr><th>Energia da bateria (Wh)</th><td class="best">${a.energyWh} Wh (${a.voltage}V ${a.capacity}Ah)</td><td>${b.energyWh} Wh (${b.voltage}V ${b.capacity}Ah)</td></tr>
-            <tr><th>Autonomia real est. (75 kg)</th><td class="best">~${rangeA} km</td><td>~${rangeB} km</td></tr>
-            <tr><th>Potência do motor</th><td>${a.motor}</td><td class="best">${b.motor}</td></tr>
-            <tr><th>Força em subidas (W/kg)</th><td>${wA} W/kg</td><td class="best">${wB} W/kg</td></tr>
+            <tr><th>Autonomia real est. (75 kg)</th><td class="best">~${mA.realRange} km</td><td>~${mB.realRange} km</td></tr>
+            <tr><th>Potência do motor</th><td>${escapeHtml(a.motor)}</td><td class="best">${escapeHtml(b.motor)}</td></tr>
+            <tr><th>Força em subidas (W/kg)</th><td>${numberFmt.format(mA.wPerKg)} W/kg</td><td class="best">${numberFmt.format(mB.wPerKg)} W/kg</td></tr>
             <tr><th>Peso</th><td class="best">${a.weight} kg</td><td>${b.weight} kg</td></tr>
-            <tr><th>Pneus e Suspensão</th><td>${a.wheels} · ${a.suspension}</td><td class="best">${b.wheels} · ${b.suspension}</td></tr>
+            <tr><th>Pneus e Suspensão</th><td>${escapeHtml(a.wheels)} · ${escapeHtml(a.suspension)}</td><td class="best">${escapeHtml(b.wheels)} · ${escapeHtml(b.suspension)}</td></tr>
             <tr><th>CONTRAN 996/2023</th><td>Autopropelido (Sem CNH)</td><td>Autopropelido (Sem CNH)</td></tr>
-            <tr><th>Oferta</th><td><a class="button lime" href="${a.url}" target="_blank" rel="noopener">Ver no ML ↗</a></td><td><a class="button lime" href="${b.url}" target="_blank" rel="noopener">Ver no ML ↗</a></td></tr>
+            <tr><th>Oferta</th><td><a class="button lime" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">Ver no ML ↗</a></td><td><a class="button lime" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">Ver no ML ↗</a></td></tr>
           </tbody>
         </table>`;
     }

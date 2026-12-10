@@ -7,7 +7,10 @@
   <meta name="description" content="Veja quais bicicletas elétricas e autopropelidos podem rodar sem CNH, sem placa e sem IPVA pela Resolução CONTRAN 996/2023, com cálculo real de bateria e força.">
   <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/melhores-bikes-eletricas-sem-cnh.html">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
-  <link rel="stylesheet" href="../style.css?v=20261209d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="../style.css?v=20261210a">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -34,13 +37,18 @@
   </script>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
       <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
-      <nav aria-label="Navegação principal">
-        <a href="../index.html#vitrine">Vitrine</a>
+      <button id="navToggle" type="button" class="nav-toggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu">
+        Menu ☰
+      </button>
+      <nav id="mainNav" aria-label="Navegação principal">
         <a href="../index.html#matchmaker">Matchmaker</a>
+        <a href="../index.html#vitrine">Vitrine</a>
         <a href="../index.html#kit-essencial">Kit essencial</a>
+        <a href="../index.html#guias">Guias</a>
+        <a href="../index.html#laboratorio">Calculadora</a>
         <a href="../index.html#alertas" class="nav-pill">Grupo de ofertas ↗</a>
       </nav>
     </div>
@@ -82,37 +90,68 @@
     </article>
   </main>
 
-  <footer>
+  <footer class="site-footer">
     <div class="wrap">
-      <strong>↯ ROTA ELÉTRICA</strong>
-      <p>Guia informativo baseado na Resolução CONTRAN nº 996/2023. Confira sempre as especificações do anúncio antes da compra.</p>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
+          <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
+          <p class="footer-note">Guia informativo baseado na Resolução CONTRAN nº 996/2023. Confira sempre as especificações do anúncio antes da compra.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Navegação</h3>
+          <ul>
+            <li><a href="../index.html#matchmaker">Seu perfil (Matchmaker)</a></li>
+            <li><a href="../index.html#vitrine">Vitrine de modelos</a></li>
+            <li><a href="../index.html#kit-essencial">Kit essencial</a></li>
+            <li><a href="../index.html#laboratorio">Calculadora de bateria</a></li>
+            <li><a href="../index.html#faq">Dúvidas frequentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Guias de escolha</h3>
+          <ul>
+            <li><a href="melhores-bikes-eletricas-sem-cnh.html">Bikes elétricas sem CNH</a></li>
+            <li><a href="foston-s09-pro-vs-honeywhale-m2-pro.html">Foston S09 Pro vs Honeywhale M2 Pro</a></li>
+            <li><a href="patinete-ou-bike-eletrica-subidas.html">Qual sobe melhor ladeiras?</a></li>
+            <li><a href="../index.html#alertas">Grupo de ofertas ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Rota Elétrica · Mobilidade elétrica sem chute de catálogo</span>
+        <a href="#" class="footer-top-link">Voltar ao topo ↑</a>
+      </div>
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261209d"></script>
+  <script src="../produtos.js?v=20261210a"></script>
+  <script src="../calc.js?v=20261210a"></script>
   <script>
-    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
     const list = products.filter(p => p.type === 'Bike elétrica' && p.contran !== 'ciclomotor');
+    const profile = { riderWeight: 75, terrain: 'mixed', kwhPrice: 0.85 };
     document.getElementById('guideList').innerHTML = list.map(p => {
-      const estRange = Math.round((p.energyWh * 0.85) / (p.mode === 'pas' ? 9.5 : 14));
-      const wKg = (p.motorW / (75 + (p.weight || 35))).toFixed(1);
+      const m = calcMetrics(p, profile);
+      const contran = getContranBadge(p.contran, true);
       const img = p.imageUrl || ('../' + (p.fallbackImage || 'bike.webp'));
       return `
         <article class="product">
           <div class="product-photo ${p.imageUrl ? 'contain' : ''}">
-            <img src="${img}" alt="${p.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${p.fallbackImage || 'bike.webp'}';">
+            <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${escapeHtml(p.fallbackImage || 'bike.webp')}';">
           </div>
           <div class="product-body">
-            <p class="eyebrow">${p.type} · ${p.energyWh} Wh</p>
-            <h3>${p.name}</h3>
-            <div class="badges-row"><span class="badge badge-ok">${p.contran === 'bike' ? 'Bike Elétrica · Sem CNH' : 'Autopropelido · Sem CNH'}</span></div>
-            <div class="calc-strip">
-              <div><strong>~${estRange} km</strong><span>Autonomia (75 kg)</span></div>
-              <div><strong>${wKg} W/kg</strong><span>Força</span></div>
-              <div><strong>${p.speed}</strong><span>Velocidade</span></div>
-            </div>
+            <p class="eyebrow">${escapeHtml(p.type)} · ${p.energyWh} Wh</p>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="badges-row"><span class="badge ${contran.cls}" title="${escapeHtml(contran.title)}">${contran.text}</span></div>
             <p class="price">${money.format(p.price)} <small>referência</small></p>
-            <a class="button lime" href="${p.url}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+            <div class="calc-strip">
+              <div><strong>~${m.realRange} km</strong><span>Autonomia (75 kg)</span></div>
+              <div><strong>${numberFmt.format(m.wPerKg)} W/kg</strong><span>${m.hillLabel}</span></div>
+              <div><strong>${escapeHtml(p.speed)}</strong><span>Velocidade</span></div>
+            </div>
+            <div class="card-actions">
+              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="noopener">Ver no Mercado Livre <span>↗</span></a>
+            </div>
           </div>
         </article>`;
     }).join('');
