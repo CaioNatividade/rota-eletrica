@@ -18,6 +18,7 @@ Site publicado via GitHub Pages: `https://caionatividade.github.io/rota-eletrica
   - `guias/foston-s09-pro-vs-honeywhale-m2-pro.html`
   - `guias/patinete-ou-bike-eletrica-subidas.html`
 - `sitemap.xml` e `robots.txt`: Indexação para o Google Search Console.
+- `docs/`: Documentação técnica detalhada ([índice](docs/README.md)).
 
 ---
 
