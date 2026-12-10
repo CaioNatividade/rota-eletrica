@@ -10,8 +10,9 @@ Site publicado via GitHub Pages: `https://caionatividade.github.io/rota-eletrica
 
 - `index.html`: Página principal com Hero, Matchmaker de perfil, Vitrine filtrável, Kit Essencial, Guias de escolha, Radar de Ofertas (WhatsApp/Telegram) e Calculadora de Bateria.
 - `style.css`: Estilos no padrão neobrutalista (`--paper`, `--ink`, `--lime`, `--purple`).
-- `produtos.js`: Base de dados curada com 22 veículos (`products`) e 6 acessórios (`accessories`).
-- `app.js`: Motor de cálculo físico (`calcMetrics`), algoritmo de recomendação (`computeMatchScores`), selo CONTRAN (`getContranBadge`), comparador lado a lado (`openCompareModal`), kit essencial (`renderKit`) e links de grupo em `CONFIG`.
+- `produtos.js`: Base de dados curada com 22 veículos (`products`) e 6 acessórios (`accessories`), incluindo marcação de modelos `coringa`.
+- `calc.js`: Utilitários compartilhados (`escapeHtml`, `calcMetrics`, navegação do header) e rastreamento de eventos (`trackEvent` / `initTracking` compatível com GA4, Umami, Plausible e `dataLayer`).
+- `app.js`: Algoritmo de recomendação (`computeMatchScores`), selo CONTRAN (`getContranBadge`), filtro rápido de modelos Coringa (`?coringa=1`), comparador lado a lado (`openCompareModal`), kit essencial (`renderKit`) e links de grupo em `CONFIG`.
 - `guias/`: Páginas estáticas focadas em SEO:
   - `guias/melhores-bikes-eletricas-sem-cnh.html`
   - `guias/foston-s09-pro-vs-honeywhale-m2-pro.html`
