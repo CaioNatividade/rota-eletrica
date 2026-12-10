@@ -177,4 +177,68 @@ function initHeaderNav() {
   });
 }
 
+function trackEvent(name, params = {}) {
+  if (typeof window === "undefined") return;
+  window.__rotaEvents = window.__rotaEvents || [];
+  window.__rotaEvents.push({ name, params, ts: Date.now() });
+
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+  if (window.umami && typeof window.umami.track === "function") {
+    window.umami.track(name, params);
+  }
+  if (typeof window.plausible === "function") {
+    window.plausible(name, { props: params });
+  }
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({ event: name, ...params });
+  }
+  if (location.search.includes("debug=1")) {
+    console.debug("[RotaTrack]", name, params);
+  }
+}
+
+function initTracking() {
+  if (typeof document === "undefined") return;
+  document.addEventListener("click", (event) => {
+    const offerLink = event.target.closest("[data-track-origin]");
+    if (offerLink) {
+      trackEvent("affiliate_click", {
+        origin: offerLink.dataset.trackOrigin,
+        label: offerLink.dataset.trackLabel || "",
+        url: offerLink.href,
+      });
+      return;
+    }
+
+    const promoBtn = event.target.closest("#promoWhatsApp, #promoTelegram");
+    if (promoBtn) {
+      trackEvent("promo_group_click", {
+        channel: promoBtn.id === "promoWhatsApp" ? "whatsapp" : "telegram",
+      });
+      return;
+    }
+
+    const quickBtn = event.target.closest("[data-quick]");
+    if (quickBtn) {
+      trackEvent("quick_pick_click", { pick: quickBtn.dataset.quick });
+      return;
+    }
+
+    const compareOpen = event.target.closest("#openCompare");
+    if (compareOpen) {
+      const count = document.querySelectorAll("#compareChips .compare-chip").length;
+      trackEvent("compare_modal_open", { count });
+      return;
+    }
+
+    const guideCard = event.target.closest(".guide-link-card");
+    if (guideCard) {
+      trackEvent("guide_click", { href: guideCard.getAttribute("href") || "" });
+    }
+  });
+}
+
 initHeaderNav();
+initTracking();
