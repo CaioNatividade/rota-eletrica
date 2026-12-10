@@ -6,11 +6,22 @@
   <title>Foston S09 Pro vs Honeywhale M2 Pro: qual patinete elétrico vale mais a pena? — Rota Elétrica</title>
   <meta name="description" content="Comparativo técnico real entre Foston S09 Pro e Honeywhale M2 Pro: bateria em Wh, autonomia real, força em subidas (W/kg), pneus, suspensão e preço.">
   <link rel="canonical" href="https://caionatividade.github.io/rota-eletrica/guias/foston-s09-pro-vs-honeywhale-m2-pro.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Rota Elétrica">
+  <meta property="og:title" content="Foston S09 Pro vs Honeywhale M2 Pro: qual patinete elétrico vale mais a pena?">
+  <meta property="og:description" content="Comparativo técnico real entre Foston S09 Pro e Honeywhale M2 Pro: bateria em Wh, autonomia real, força em subidas (W/kg), pneus, suspensão e preço.">
+  <meta property="og:url" content="https://caionatividade.github.io/rota-eletrica/guias/foston-s09-pro-vs-honeywhale-m2-pro.html">
+  <meta property="og:image" content="https://caionatividade.github.io/rota-eletrica/hero.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Foston S09 Pro vs Honeywhale M2 Pro — Rota Elétrica">
+  <meta name="twitter:description" content="Comparativo técnico de bateria (Wh), força em subidas (W/kg), pneus e custo-benefício.">
+  <meta name="twitter:image" content="https://caionatividade.github.io/rota-eletrica/hero.webp">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23d3fa45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>⚡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../style.css?v=20261210a">
+  <link rel="stylesheet" href="../style.css?v=20261210d">
 </head>
 <body>
   <header class="site-header">
@@ -78,7 +89,7 @@
         <div class="footer-brand">
           <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
           <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
-          <p class="footer-note">Comparativo técnico independente. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
+          <p class="footer-note">Comparativo técnico independente. Links externos podem gerar comissão de afiliado sem custo extra para você. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
         </div>
         <div class="footer-col">
           <h3>Navegação</h3>
@@ -107,8 +118,8 @@
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261210a"></script>
-  <script src="../calc.js?v=20261210a"></script>
+  <script src="../produtos.js?v=20261210d"></script>
+  <script src="../calc.js?v=20261210d"></script>
   <script>
     const a = products.find(p => p.id === 'foston-s09-pro');
     const b = products.find(p => p.id === 'honeywhale-m2-pro');
@@ -130,7 +141,7 @@
             <tr><th>Peso</th><td class="best">${a.weight} kg</td><td>${b.weight} kg</td></tr>
             <tr><th>Pneus e Suspensão</th><td>${escapeHtml(a.wheels)} · ${escapeHtml(a.suspension)}</td><td class="best">${escapeHtml(b.wheels)} · ${escapeHtml(b.suspension)}</td></tr>
             <tr><th>CONTRAN 996/2023</th><td>Autopropelido (Sem CNH)</td><td>Autopropelido (Sem CNH)</td></tr>
-            <tr><th>Oferta</th><td><a class="button lime" href="${escapeHtml(a.url)}" target="_blank" rel="noopener">Ver no ML ↗</a></td><td><a class="button lime" href="${escapeHtml(b.url)}" target="_blank" rel="noopener">Ver no ML ↗</a></td></tr>
+            <tr><th>Oferta</th><td><a class="button lime" href="${escapeHtml(a.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(a.name)}">Conferir oferta no ML ↗</a></td><td><a class="button lime" href="${escapeHtml(b.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(b.name)}">Conferir oferta no ML ↗</a></td></tr>
           </tbody>
         </table>`;
     }
