@@ -26,6 +26,7 @@ const products = [
     "mode": "throttle",
     "contran": "autopropelido",
     "removable": false,
+    "description": "Patinete urbano confiável com pneus pneumáticos de 10\" que absorvem melhor buracos e irregularidades do asfalto.",
     "fallbackImage": "scooter.webp",
     "url": "https://lista.mercadolivre.com.br/patinete-eletrico-xiaomi-4-lite"
   },
@@ -55,6 +56,7 @@ const products = [
     "removable": false,
     "coringa": true,
     "coringaTag": "Coringa até R$ 2 mil",
+    "description": "Um dos melhores custos-benefícios de entrada: leve (13,5 kg), dobrável e com pneus sólidos antifuro para trajetos planos.",
     "fallbackImage": "scooter.webp",
     "url": "https://www.mercadolivre.com.br/patinete-eletrico-foston-s09-pro-original-dobravel/p/MLB23525587"
   },
@@ -84,6 +86,7 @@ const products = [
     "removable": false,
     "coringa": true,
     "coringaTag": "Coringa para subidas",
+    "description": "Destaque para subidas entre os patinetes compactos graças ao motor de 500W e suspensão dupla, mantendo apenas 14,5 kg.",
     "fallbackImage": "scooter.webp",
     "url": "https://lista.mercadolivre.com.br/patinete-honeywhale-m2-pro"
   },
@@ -111,6 +114,7 @@ const products = [
     "mode": "throttle",
     "contran": "autopropelido",
     "removable": false,
+    "description": "Equilíbrio sólido entre conforto e potência: motor de 500W, pneus tubeless de 10\" e bateria de 374 Wh sem exigir CNH.",
     "fallbackImage": "scooter.webp",
     "url": "https://lista.mercadolivre.com.br/patinete-eletrico-yoyo-v01"
   },
@@ -138,6 +142,7 @@ const products = [
     "mode": "throttle",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Patinete de alto desempenho com tração dupla (1500W) e bateria de 864 Wh, indicado para quem busca força e velocidade.",
     "fallbackImage": "scooter.webp",
     "url": "https://lista.mercadolivre.com.br/patinete-eletrico-honeywhale-t5"
   },
@@ -167,6 +172,7 @@ const products = [
     "removable": true,
     "coringa": true,
     "coringaTag": "Bike urbana popular",
+    "description": "Autopropelido urbano com bateria removível de 576 Wh, ideal para quem precisa recarregar o pacote fora do veículo.",
     "fallbackImage": "urban.webp",
     "url": "https://lista.mercadolivre.com.br/bicicleta-eletrica-duos-confort-800w"
   },
@@ -194,6 +200,7 @@ const products = [
     "mode": "both",
     "contran": "autopropelido",
     "removable": true,
+    "description": "Bike urbana confortável com suspensão dupla e bateria removível de 576 Wh, pensada para deslocamentos diários sem CNH.",
     "fallbackImage": "folding.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-smartway-route-350w-sem-cnh-recarregavel-cor-vermelho-branco/p/MLB37187580"
   },
@@ -221,6 +228,7 @@ const products = [
     "mode": "pas",
     "contran": "bike",
     "removable": true,
+    "description": "Bicicleta elétrica tradicional (pedal assistido Shimano 6V) e leve (23 kg), ótima para quem quer pedalar com ajuda no dia a dia.",
     "fallbackImage": "urban.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-miami-aro-26-350w-78ah-6v-atrio-bi208bw-cor-bege/p/MLB39793414"
   },
@@ -248,6 +256,7 @@ const products = [
     "mode": "both",
     "contran": "autopropelido",
     "removable": false,
+    "description": "Fat bike aro 26\" com motor de 1000W e boa reserva de energia (624 Wh), versátil para asfalto irregular e trechos de terra.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-m10plus-motor-1000w-para-adultos-32kmh/up/MLBU4157319331?pdp_filters=item_id%3AMLB4819067365"
   },
@@ -277,6 +286,7 @@ const products = [
     "removable": true,
     "coringa": true,
     "coringaTag": "Melhor custo por Wh",
+    "description": "Excelente custo por Wh (960 Wh): bateria removível e freios a disco hidráulicos, focada em longas distâncias com pedal assistido.",
     "fallbackImage": "bike.webp",
     "imageUrl": "https://images.tcdn.com.br/img/img_prod/394779/bicicleta_eletrica_1000w_eskute_e6_48v_20ah_1_20261014150133_2eebd0a28415.jpg",
     "imageSource": "https://www.lojagtsm1.com.br/bicicletas/bicicleta-eletrica-1000w-eskute-e6-48v-20ah",
@@ -307,6 +317,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Modelo robusto de 1000W com bateria de 864 Wh e suspensão central, voltado para quem prioriza torque e estabilidade.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-gt600pro-1000w-48v18ah-45kmh-aro-pneu40/up/MLBU5421125419"
   },
@@ -334,6 +345,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": true,
+    "description": "Visual estilo moto com até 1500W de pico (80 Nm), bateria removível de 749 Wh e suspensão dupla para pisos variados.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-z8-1500w-fat-bike-bateria-removivel/up/MLBU5614143956?pdp_filters=item_id:MLB7848552146"
   },
@@ -361,6 +373,7 @@ const products = [
     "mode": "both",
     "contran": "autopropelido",
     "removable": false,
+    "description": "Fat bike de 960 Wh com freios hidráulicos e suspensão dupla, oferecendo alta autonomia e conforto sem exigir CNH no modo limitado.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/hdjbicicleta-eletrica-g60-1000w-48v-20ah-aro-20-ate-50km/up/MLBU5291765079?pdp_filters=item_id%3AMLB7714485166"
   },
@@ -388,6 +401,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Modelo potente de 1500W de pico com bateria de 960 Wh, freios hidráulicos e suspensão dupla para trajetos exigentes.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-amyet-s8-s-1500w-freios-hidraulicos-20x4/up/MLBU5847868125?pdp_filters=item_id:MLB7986967250"
   },
@@ -415,6 +429,7 @@ const products = [
     "mode": "throttle",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Elétrica estilo cross de 1500W e 1008 Wh focada em aceleração e uso fora de estrada, com acelerador dedicado.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-bike-eletrica-15003500w-48v-ebike-moto-adulto/up/MLBU5931071938?pdp_filters=item_id%3AMLB8000181568"
   },
@@ -442,6 +457,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Fat bike aro 20\" equipada com freios a disco hidráulicos de 180 mm, suspensão dupla e bateria de 720 Wh.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-1000w-fat-ebike-bateria-48v-ciclismo-moto/up/MLBU5989325914"
   },
@@ -469,6 +485,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Combina freios hidráulicos, suspensão dupla e torque de 65 Nm em um conjunto versátil para velocidade e autonomia.",
     "fallbackImage": "bike.webp",
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/2.png",
     "imageSource": "https://www.honeywhale.com.br/produto/k6s-bicicleta-eletrica-pneus-fat/",
@@ -499,6 +516,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": true,
+    "description": "Aro 29\" MTB com bateria removível gigante de 1080 Wh, ideal para quem prioriza máxima autonomia em deslocamentos longos.",
     "fallbackImage": "urban.webp",
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/08/%E7%94%BB%E6%9D%BF-4-%E6%8B%B7%E8%B4%9D.jpg",
     "imageSource": "https://www.honeywhale.com.br/produto/s150-bicicleta-eletrica-aro-48v-100km/",
@@ -529,6 +547,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Fat bike aro 26\" com motor de 1000W e 720 Wh de bateria, indicada para quem prefere rodas maiores e postura alta.",
     "fallbackImage": "bike.webp",
     "imageUrl": "https://cdn.shopify.com/s/files/1/0794/6292/4566/files/EB26-B.jpg?v=1727509849",
     "imageSource": "https://amyet.com/products/eb26",
@@ -559,6 +578,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": true,
+    "description": "Equipada com 2 baterias removíveis totalizando 1248 Wh, é uma das opções de maior autonomia do catálogo.",
     "fallbackImage": "bike.webp",
     "imageUrl": "https://engwe.com/cdn/shop/files/M20.png?crop=center&height=1200&v=1794550110&width=1200",
     "imageSource": "https://engwe.com/products/engwe-m20",
@@ -589,6 +609,7 @@ const products = [
     "mode": "both",
     "contran": "autopropelido",
     "removable": false,
+    "description": "Autopropelido de 60V com bateria de 1260 Wh, freios hidráulicos e suspensão dupla para rodar longe sem CNH.",
     "fallbackImage": "bike.webp",
     "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-ikingi-s6-pro-1000w-60v-21ah/up/MLBU6161651626?pdp_filters=item_id%3AMLB8093083534"
   },
@@ -616,6 +637,7 @@ const products = [
     "mode": "both",
     "contran": "ciclomotor",
     "removable": false,
+    "description": "Tração dupla de 2100W de pico e bateria de 1128 Wh, voltada para quem precisa de força máxima em subidas íngremes.",
     "fallbackImage": "bike.webp",
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_941189-MLA85299036645_052025-F.webp",
     "imageSource": "https://www.honeywhale.com.br/produto/bk08-bicicleta-eletrica-fat-bike-aro-motor-duplo/",
