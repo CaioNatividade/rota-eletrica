@@ -821,6 +821,43 @@ h3 {
   color: #4d4b43;
 }
 
+.unavailable-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1.5px solid var(--ink);
+  background: #ffd2b3;
+  color: var(--ink);
+}
+
+.product-unavailable {
+  opacity: 0.82;
+}
+
+.product-unavailable .product-photo img {
+  filter: grayscale(40%);
+}
+
+.price-old {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b685e;
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+
+.discount-pill {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 6px;
+  margin-left: 4px;
+  border: 1.5px solid var(--ink);
+  background: var(--lime);
+  color: var(--ink);
+}
+
 .badge {
   font-size: 11px;
   font-weight: 700;

@@ -42,6 +42,10 @@ Cada objeto representa uma bicicleta elétrica, autopropelido ou patinete elétr
 | `coringaTag` | `string` | Não | Rótulo exibido na `.coringa-tag` do card (ex.: `"Coringa até R$ 2 mil"`) |
 | `rating` | `number` | Não | Nota média (ex.: `4.8`), exibida em `.rating-pill` quando presente |
 | `reviews` | `string` | Não | Quantidade de avaliações (ex.: `"1.200+"`) exibida ao lado da nota |
+| `mlId` | `string` | Não | ID do anúncio (`MLB...`) ou catálogo (`p:MLB...`) no Mercado Livre para sync via API |
+| `originalPrice` | `number` | Não | Preço original antes do desconto (exibe preço riscado e selo `-XX%`) |
+| `available` | `boolean` | Não | Quando `false`, exibe selo `"Indisponível no momento"` e move o card para o final |
+| `priceUpdatedAt` | `string` | Não | Data ISO (`YYYY-MM-DD`) da última verificação de preço via API |
 
 ## Schema de `accessories` (Kit Essencial)
 

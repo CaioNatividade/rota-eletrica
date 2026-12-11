@@ -1,35 +1,12 @@
 // Arquivo gerado automaticamente por scripts/sync-catalogo.mjs
-// Fonte: Google Sheets "Catálogo Rota Elétrica"
+// Fonte: Google Sheets "Catálogo Rota Elétrica" + API Mercado Livre (opcional)
+
+const catalogMeta = {
+  "updatedAt": "2026-12-11",
+  "mlSynced": false
+};
 
 const products = [
-  {
-    "id": "xiaomi-scooter-4-lite",
-    "name": "Xiaomi Electric Scooter 4 Lite (2ª Ger.)",
-    "type": "Patinete elétrico",
-    "price": 2299,
-    "range": 25,
-    "autonomy": "Até 25 km",
-    "voltage": 36,
-    "capacity": 10.2,
-    "batteries": 1,
-    "energyWh": 367,
-    "energy": "367 Wh",
-    "motorW": 300,
-    "motor": "300W (500W pico)",
-    "speedKmh": 25,
-    "speed": "25 km/h",
-    "wheels": "10\" (Pneumático)",
-    "brakes": "Tambor + E-ABS",
-    "suspension": "Rígida (Pneus 10\")",
-    "weight": 16.2,
-    "weightload": "16,2 kg / 100 kg",
-    "mode": "throttle",
-    "contran": "autopropelido",
-    "removable": false,
-    "description": "Patinete urbano confiável com pneus pneumáticos de 10\" que absorvem melhor buracos e irregularidades do asfalto.",
-    "fallbackImage": "scooter.webp",
-    "url": "https://lista.mercadolivre.com.br/patinete-eletrico-xiaomi-4-lite"
-  },
   {
     "id": "foston-s09-pro",
     "name": "Foston S09 Pro",
@@ -59,7 +36,8 @@ const products = [
     "description": "Um dos melhores custos-benefícios de entrada: leve (13,5 kg), dobrável e com pneus sólidos antifuro para trajetos planos.",
     "fallbackImage": "scooter.webp",
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_956101-MLA95497932360_102025-O.webp",
-    "url": "https://www.mercadolivre.com.br/patinete-eletrico-foston-s09-pro-original-dobravel/p/MLB23525587"
+    "mlId": "p:MLB23525587",
+    "url": "https://s.shopee.com.br/gSKxgaOMV"
   },
   {
     "id": "honeywhale-m2-pro",
@@ -89,7 +67,7 @@ const products = [
     "coringaTag": "Coringa para subidas",
     "description": "Destaque para subidas entre os patinetes compactos graças ao motor de 500W e suspensão dupla, mantendo apenas 14,5 kg.",
     "fallbackImage": "scooter.webp",
-    "url": "https://lista.mercadolivre.com.br/patinete-honeywhale-m2-pro"
+    "url": "https://s.shopee.com.br/LpUZwBaLB"
   },
   {
     "id": "yoyo-v01-500w",
@@ -117,13 +95,13 @@ const products = [
     "removable": false,
     "description": "Equilíbrio sólido entre conforto e potência: motor de 500W, pneus tubeless de 10\" e bateria de 374 Wh sem exigir CNH.",
     "fallbackImage": "scooter.webp",
-    "url": "https://lista.mercadolivre.com.br/patinete-eletrico-yoyo-v01"
+    "url": "https://meli.la/1gV7yeP"
   },
   {
     "id": "honeywhale-t5-1500w",
     "name": "Honeywhale T5 (Motor Duplo)",
     "type": "Patinete elétrico",
-    "price": 5490,
+    "price": 5399,
     "range": 50,
     "autonomy": "45–50 km",
     "voltage": 48,
@@ -145,65 +123,7 @@ const products = [
     "removable": false,
     "description": "Patinete de alto desempenho com tração dupla (1500W) e bateria de 864 Wh, indicado para quem busca força e velocidade.",
     "fallbackImage": "scooter.webp",
-    "url": "https://lista.mercadolivre.com.br/patinete-eletrico-honeywhale-t5"
-  },
-  {
-    "id": "duos-confort-800w",
-    "name": "Duos Confort 800W",
-    "type": "Bike elétrica",
-    "price": 4300,
-    "range": 32,
-    "autonomy": "25–32 km",
-    "voltage": 48,
-    "capacity": 12,
-    "batteries": 1,
-    "energyWh": 576,
-    "energy": "576 Wh",
-    "motorW": 800,
-    "motor": "800W",
-    "speedKmh": 32,
-    "speed": "32 km/h",
-    "wheels": "26\" (Urbana)",
-    "brakes": "Tambor / V-Brake",
-    "suspension": "Dianteira",
-    "weight": 38,
-    "weightload": "38 kg / 130 kg",
-    "mode": "both",
-    "contran": "autopropelido",
-    "removable": true,
-    "coringa": true,
-    "coringaTag": "Bike urbana popular",
-    "description": "Autopropelido urbano com bateria removível de 576 Wh, ideal para quem precisa recarregar o pacote fora do veículo.",
-    "fallbackImage": "urban.webp",
-    "url": "https://lista.mercadolivre.com.br/bicicleta-eletrica-duos-confort-800w"
-  },
-  {
-    "id": "smartway-route-350w",
-    "name": "Smartway Route 350W",
-    "type": "Bike elétrica",
-    "price": 4590,
-    "range": 35,
-    "autonomy": "30–35 km",
-    "voltage": 48,
-    "capacity": 12,
-    "batteries": 1,
-    "energyWh": 576,
-    "energy": "576 Wh",
-    "motorW": 350,
-    "motor": "350W",
-    "speedKmh": 32,
-    "speed": "32 km/h",
-    "wheels": "14\" / 16\" (Compacta)",
-    "brakes": "Tambor / Disco",
-    "suspension": "Dianteira e Traseira",
-    "weight": 34,
-    "weightload": "34 kg / 120 kg",
-    "mode": "both",
-    "contran": "autopropelido",
-    "removable": true,
-    "description": "Bike urbana confortável com suspensão dupla e bateria removível de 576 Wh, pensada para deslocamentos diários sem CNH.",
-    "fallbackImage": "folding.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-smartway-route-350w-sem-cnh-recarregavel-cor-vermelho-branco/p/MLB37187580"
+    "url": "https://s.shopee.com.br/6fjY6nOnWS"
   },
   {
     "id": "atrio-miami-350w",
@@ -231,7 +151,8 @@ const products = [
     "removable": true,
     "description": "Bicicleta elétrica tradicional (pedal assistido Shimano 6V) e leve (23 kg), ótima para quem quer pedalar com ajuda no dia a dia.",
     "fallbackImage": "urban.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-miami-aro-26-350w-78ah-6v-atrio-bi208bw-cor-bege/p/MLB39793414"
+    "mlId": "p:MLB39793414",
+    "url": "https://meli.la/2WT3Ftb"
   },
   {
     "id": "m10-plus-lambo",
@@ -259,7 +180,8 @@ const products = [
     "removable": false,
     "description": "Fat bike aro 26\" com motor de 1000W e boa reserva de energia (624 Wh), versátil para asfalto irregular e trechos de terra.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-m10plus-motor-1000w-para-adultos-32kmh/up/MLBU4157319331?pdp_filters=item_id%3AMLB4819067365"
+    "mlId": "MLB4819067365",
+    "url": "https://meli.la/1EuSZzP"
   },
   {
     "id": "eskute-e6",
@@ -292,35 +214,8 @@ const products = [
     "imageUrl": "https://images.tcdn.com.br/img/img_prod/394779/bicicleta_eletrica_1000w_eskute_e6_48v_20ah_1_20261014150133_2eebd0a28415.jpg",
     "imageSource": "https://www.lojagtsm1.com.br/bicicletas/bicicleta-eletrica-1000w-eskute-e6-48v-20ah",
     "imageCredit": "Loja GTS M1",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-eskute-e6-1000w-bateria-litio-removivel-48v-20ah-85km-freio-hidraulico-nfc-preto-ipx5/p/MLB81448795?pdp_filters=item_id%3AMLB7974681506"
-  },
-  {
-    "id": "tronluk-gt600pro",
-    "name": "Tronluk GT600Pro",
-    "type": "Bike elétrica",
-    "price": 6029,
-    "range": 48,
-    "autonomy": "48–53 km",
-    "voltage": 48,
-    "capacity": 18,
-    "batteries": 1,
-    "energyWh": 864,
-    "energy": "864 Wh",
-    "motorW": 1000,
-    "motor": "1000W",
-    "speedKmh": 45,
-    "speed": "45 km/h",
-    "wheels": "20\" x 4.0",
-    "brakes": "Disco Mecânico",
-    "suspension": "Central",
-    "weight": 45,
-    "weightload": "45 kg / 250 kg",
-    "mode": "both",
-    "contran": "ciclomotor",
-    "removable": false,
-    "description": "Modelo robusto de 1000W com bateria de 864 Wh e suspensão central, voltado para quem prioriza torque e estabilidade.",
-    "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-gt600pro-1000w-48v18ah-45kmh-aro-pneu40/up/MLBU5421125419"
+    "mlId": "p:MLB81448795",
+    "url": "https://meli.la/1avAuo4"
   },
   {
     "id": "ridingtimes-z8",
@@ -348,7 +243,8 @@ const products = [
     "removable": true,
     "description": "Visual estilo moto com até 1500W de pico (80 Nm), bateria removível de 749 Wh e suspensão dupla para pisos variados.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-z8-1500w-fat-bike-bateria-removivel/up/MLBU5614143956?pdp_filters=item_id:MLB7848552146"
+    "mlId": "MLB7848552146",
+    "url": "https://meli.la/2aq2F6k"
   },
   {
     "id": "hdj-g60",
@@ -376,7 +272,8 @@ const products = [
     "removable": false,
     "description": "Fat bike de 960 Wh com freios hidráulicos e suspensão dupla, oferecendo alta autonomia e conforto sem exigir CNH no modo limitado.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/hdjbicicleta-eletrica-g60-1000w-48v-20ah-aro-20-ate-50km/up/MLBU5291765079?pdp_filters=item_id%3AMLB7714485166"
+    "mlId": "MLB7714485166",
+    "url": "https://s.shopee.com.br/40imwDiOwG"
   },
   {
     "id": "amyet-s8-s",
@@ -404,35 +301,8 @@ const products = [
     "removable": false,
     "description": "Modelo potente de 1500W de pico com bateria de 960 Wh, freios hidráulicos e suspensão dupla para trajetos exigentes.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-amyet-s8-s-1500w-freios-hidraulicos-20x4/up/MLBU5847868125?pdp_filters=item_id:MLB7986967250"
-  },
-  {
-    "id": "dirt-rocket-cross",
-    "name": "Dirt Rocket Cross",
-    "type": "Bike elétrica",
-    "price": 6683,
-    "range": 45,
-    "autonomy": "45–50 km",
-    "voltage": 48,
-    "capacity": 21,
-    "batteries": 1,
-    "energyWh": 1008,
-    "energy": "1.008 Wh",
-    "motorW": 1500,
-    "motor": "1500W",
-    "speedKmh": 55,
-    "speed": "55 km/h",
-    "wheels": "14\" (Cross)",
-    "brakes": "Disco Mecânico",
-    "suspension": "Dianteira e Traseira",
-    "weight": 51,
-    "weightload": "51 kg / 120 kg",
-    "mode": "throttle",
-    "contran": "ciclomotor",
-    "removable": false,
-    "description": "Elétrica estilo cross de 1500W e 1008 Wh focada em aceleração e uso fora de estrada, com acelerador dedicado.",
-    "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-bike-eletrica-15003500w-48v-ebike-moto-adulto/up/MLBU5931071938?pdp_filters=item_id%3AMLB8000181568"
+    "mlId": "MLB7986967250",
+    "url": "https://meli.la/1JGk39J"
   },
   {
     "id": "atv20",
@@ -460,7 +330,7 @@ const products = [
     "removable": false,
     "description": "Fat bike aro 20\" equipada com freios a disco hidráulicos de 180 mm, suspensão dupla e bateria de 720 Wh.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-1000w-fat-ebike-bateria-48v-ciclismo-moto/up/MLBU5989325914"
+    "url": "https://meli.la/2Dmxm4u"
   },
   {
     "id": "honeywhale-k6s",
@@ -491,7 +361,8 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/2.png",
     "imageSource": "https://www.honeywhale.com.br/produto/k6s-bicicleta-eletrica-pneus-fat/",
     "imageCredit": "Honeywhale Brasil",
-    "url": "https://www.mercadolivre.com.br/honeywhale-k6s-bicicleta-eletrica-adulto-1000w-55kmh-65km-150kg-156ah-bike-moto-velocidader-autonomia-carge-freios-hidraulicos-honey-whale-ebike-com-2026-encosto-aprimorado-e-acessorios-20-aro/p/MLB78739984?pdp_filters=item_id%3AMLB5669187423"
+    "mlId": "p:MLB78739984",
+    "url": "https://s.shopee.com.br/AUwGgIG53N"
   },
   {
     "id": "honeywhale-s150",
@@ -522,7 +393,8 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/08/%E7%94%BB%E6%9D%BF-4-%E6%8B%B7%E8%B4%9D.jpg",
     "imageSource": "https://www.honeywhale.com.br/produto/s150-bicicleta-eletrica-aro-48v-100km/",
     "imageCredit": "Honeywhale Brasil",
-    "url": "https://www.mercadolivre.com.br/honeywhale-s150-bicicleta-eletrica-adulto-720w-100km-35kmh-48v225ah-bateria-litio-removivel-bike-potencia-autonomia-velocidade-max-ebike-potente-com-amortecedor-e-freio-29-aro-pneus-ate-150kg/p/MLB74406653?pdp_filters=item_id%3AMLB4949692815"
+    "mlId": "p:MLB74406653",
+    "url": "https://meli.la/1BGtspH"
   },
   {
     "id": "amyet-eb26",
@@ -553,7 +425,8 @@ const products = [
     "imageUrl": "https://cdn.shopify.com/s/files/1/0794/6292/4566/files/EB26-B.jpg?v=1727509849",
     "imageSource": "https://amyet.com/products/eb26",
     "imageCredit": "AMYET",
-    "url": "https://www.mercadolivre.com.br/fat-tire-1000w-48v15ah-aro26-tracao-total-areia-neve-lama/up/MLBU4721935838?pdp_filters=item_id%3AMLB7406236666"
+    "mlId": "MLB7406236666",
+    "url": "https://meli.la/1x6RHWC"
   },
   {
     "id": "engwe-m20-2bat",
@@ -584,7 +457,8 @@ const products = [
     "imageUrl": "https://engwe.com/cdn/shop/files/M20.png?crop=center&height=1200&v=1794550110&width=1200",
     "imageSource": "https://engwe.com/products/engwe-m20",
     "imageCredit": "ENGWE",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-engwe-m20-750w-duas-baterias/up/MLBU5275257412?pdp_filters=item_id%3AMLB5274960535"
+    "mlId": "MLB5274960535",
+    "url": "https://meli.la/2Dxjkno"
   },
   {
     "id": "ikingi-s6-pro",
@@ -612,7 +486,8 @@ const products = [
     "removable": false,
     "description": "Autopropelido de 60V com bateria de 1260 Wh, freios hidráulicos e suspensão dupla para rodar longe sem CNH.",
     "fallbackImage": "bike.webp",
-    "url": "https://www.mercadolivre.com.br/bicicleta-eletrica-ikingi-s6-pro-1000w-60v-21ah/up/MLBU6161651626?pdp_filters=item_id%3AMLB8093083534"
+    "mlId": "MLB8093083534",
+    "url": "https://meli.la/23xgKR6"
   },
   {
     "id": "honeywhale-bk08",
@@ -643,7 +518,8 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_941189-MLA85299036645_052025-F.webp",
     "imageSource": "https://www.honeywhale.com.br/produto/bk08-bicicleta-eletrica-fat-bike-aro-motor-duplo/",
     "imageCredit": "Honeywhale Brasil",
-    "url": "https://www.mercadolivre.com.br/honeywhale-bk08-bicicleta-eletrica-para-adultos-1050w2-65km-55kmh-150kg-scooter-motor-bike-ebike-autonomia-velocidade-maxima-carga-bateria-48v-235ah-21-velocidade-honey-whale/p/MLB50645828?pdp_filters=item_id%3AMLB6805551556"
+    "mlId": "p:MLB50645828",
+    "url": "https://meli.la/2NrfSvP"
   }
 ];
 
