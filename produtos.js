@@ -58,6 +58,7 @@ const products = [
     "coringaTag": "Coringa até R$ 2 mil",
     "description": "Um dos melhores custos-benefícios de entrada: leve (13,5 kg), dobrável e com pneus sólidos antifuro para trajetos planos.",
     "fallbackImage": "scooter.webp",
+    "imageSource": "https://share.google/r1OYMoxPBpoEOybRd",
     "url": "https://www.mercadolivre.com.br/patinete-eletrico-foston-s09-pro-original-dobravel/p/MLB23525587"
   },
   {
