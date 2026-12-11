@@ -32,7 +32,9 @@ Cada objeto representa uma bicicleta elétrica, autopropelido ou patinete elétr
 | `contran` | `string` | Sim | `"bike"`, `"autopropelido"` ou `"ciclomotor"` |
 | `removable` | `boolean \| null` | Sim | Se a bateria é removível |
 | `fallbackImage` | `string` | Sim | Imagem local de fallback (`"scooter.webp"`, `"urban.webp"`, `"bike.webp"`) |
+| `localImage` | `string` | Não | Caminho local detectado automaticamente em `images/<id>.webp` (prioridade sobre `imageUrl`) |
 | `url` | `string` | Sim | Link da oferta/busca no Mercado Livre |
+| `description` | `string` | Não | Resumo editorial curto exibido dentro de `<details class="product-details">` |
 | `imageUrl` | `string` | Não | URL externa da foto do modelo |
 | `imageSource` | `string` | Não | URL da página de origem da imagem |
 | `imageCredit` | `string` | Não | Crédito do fabricante/loja |

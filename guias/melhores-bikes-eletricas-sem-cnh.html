@@ -136,7 +136,7 @@
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261210d"></script>
+  <script src="../produtos.js?v=20261211a"></script>
   <script src="../calc.js?v=20261210d"></script>
   <script>
     const list = products.filter(p => p.type === 'Bike elétrica' && p.contran !== 'ciclomotor');
@@ -144,11 +144,11 @@
     document.getElementById('guideList').innerHTML = list.map(p => {
       const m = calcMetrics(p, profile);
       const contran = getContranBadge(p.contran, true);
-      const img = p.imageUrl || ('../' + (p.fallbackImage || 'bike.webp'));
+      const img = resolveProductImage(p, '../');
       return `
         <article class="product">
-          <div class="product-photo ${p.imageUrl ? 'contain' : ''}">
-            <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${escapeHtml(p.fallbackImage || 'bike.webp')}';">
+          <div class="product-photo ${img.isCustom ? 'contain' : ''}">
+            <img src="${escapeHtml(img.src)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(img.fallback)}';this.parentElement.classList.remove('contain');">
           </div>
           <div class="product-body">
             <p class="eyebrow">${escapeHtml(p.type)} · ${p.energyWh} Wh</p>

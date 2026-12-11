@@ -150,7 +150,19 @@ function getContranBadge(contran, short = false) {
   };
 }
 
+function resolveProductImage(product, basePath = "") {
+  const fallback = basePath + (product.fallbackImage || "bike.webp");
+  if (product.localImage) {
+    return { src: basePath + product.localImage, fallback, isCustom: true, isExternal: false };
+  }
+  if (product.imageUrl) {
+    return { src: product.imageUrl, fallback, isCustom: true, isExternal: true };
+  }
+  return { src: fallback, fallback, isCustom: false, isExternal: false };
+}
+
 function initHeaderNav() {
+  if (typeof document === "undefined") return;
   const toggle = document.getElementById("navToggle");
   const nav = document.getElementById("mainNav");
   if (!toggle || !nav) return;

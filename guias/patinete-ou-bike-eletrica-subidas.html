@@ -108,7 +108,7 @@
     </div>
   </footer>
 
-  <script src="../produtos.js?v=20261210d"></script>
+  <script src="../produtos.js?v=20261211a"></script>
   <script src="../calc.js?v=20261210d"></script>
   <script>
     const profile = { riderWeight: 75, terrain: 'hills', kwhPrice: 0.85 };
@@ -118,12 +118,12 @@
       .slice(0, 6);
 
     document.getElementById('powerList').innerHTML = ranked.map(({ p, m }, i) => {
-      const img = p.imageUrl || ('../' + (p.fallbackImage || 'bike.webp'));
+      const img = resolveProductImage(p, '../');
       return `
         <article class="product">
-          <div class="product-photo ${p.imageUrl ? 'contain' : ''}">
+          <div class="product-photo ${img.isCustom ? 'contain' : ''}">
             <span class="match-pill">#${i + 1} · ${numberFmt.format(m.wPerKg)} W/kg</span>
-            <img src="${escapeHtml(img)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='../${escapeHtml(p.fallbackImage || 'bike.webp')}';">
+            <img src="${escapeHtml(img.src)}" alt="${escapeHtml(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${escapeHtml(img.fallback)}';this.parentElement.classList.remove('contain');">
           </div>
           <div class="product-body">
             <p class="eyebrow">${escapeHtml(p.type)} · ${escapeHtml(p.motor)}</p>

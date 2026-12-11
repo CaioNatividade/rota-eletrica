@@ -1,0 +1,45 @@
+name: Sincronizar Catálogo (Google Sheets)
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Todo dia às 06:00 (horário de Brasília, UTC-3)
+    - cron: "0 9 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sincronizar produtos.js a partir da planilha
+        env:
+          GOOGLE_SHEETS_API_KEY: ${{ secrets.GOOGLE_SHEETS_API_KEY }}
+          CATALOG_SHEET_ID: ${{ vars.CATALOG_SHEET_ID || '1FAbSXen4J852UcX-But9yDAdb2L0F7g0347OERoFoGk' }}
+        run: |
+          if [ -n "$GOOGLE_SHEETS_API_KEY" ]; then
+            node scripts/sync-catalogo.mjs --source api
+          else
+            node scripts/sync-catalogo.mjs --source public-csv
+          fi
+
+      - name: Commit e push se houver alterações
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet produtos.js index.html guias/; then
+            echo "Nenhuma alteração no catálogo."
+            exit 0
+          fi
+          git add produtos.js index.html guias/
+          git commit -m "chore(catalogo): sincronizar produtos via Google Sheets"
+          git push

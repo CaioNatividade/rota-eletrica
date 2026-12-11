@@ -296,8 +296,7 @@ function renderCatalog() {
       .map(({ product, metrics, matchScore }, index) => {
         const isCompared = compareIds.includes(product.id);
         const isTopPick = sortBy === "match" && index === 0 && items.length > 1;
-        const imgSrc = product.imageUrl || product.fallbackImage || "bike.webp";
-        const isExternal = Boolean(product.imageUrl);
+        const img = resolveProductImage(product);
         const matchLabel =
           matchScore >= 90
             ? "Top Match"
@@ -307,13 +306,13 @@ function renderCatalog() {
         const installment = money.format(Math.round(product.price / 12));
 
         const photoHtml = `
-      <div class="product-photo ${isExternal ? "contain" : ""}">
+      <div class="product-photo ${img.isCustom ? "contain" : ""}">
         <span class="match-pill" title="Compatibilidade calculada para o seu perfil">${matchLabel} ${matchScore}%</span>
-        <img src="${escapeHtml(imgSrc)}" alt="Foto ilustrativa de ${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer"
-          onerror="this.onerror=null;this.src='${escapeHtml(product.fallbackImage || "bike.webp")}';this.parentElement.classList.remove('contain');">
+        <img src="${escapeHtml(img.src)}" alt="Foto ilustrativa de ${escapeHtml(product.name)}" loading="lazy" referrerpolicy="no-referrer"
+          onerror="this.onerror=null;this.src='${escapeHtml(img.fallback)}';this.parentElement.classList.remove('contain');">
       </div>
       ${
-        product.imageUrl && product.imageSource
+        img.isExternal && product.imageSource
           ? `<a class="image-credit" href="${escapeHtml(product.imageSource)}" target="_blank" rel="noopener">Imagem: ${escapeHtml(product.imageCredit || "Fabricante")} ↗</a>`
           : ""
       }`;
@@ -365,6 +364,7 @@ function renderCatalog() {
 
           <details class="product-details">
             <summary>Mais especificações e custo/km</summary>
+            ${product.description ? `<p class="product-desc">${escapeHtml(product.description)}</p>` : ""}
             <p>
               Autonomia fábrica: <strong>${escapeHtml(product.autonomy)}</strong><br>
               Rodas: ${escapeHtml(product.wheels)}<br>
