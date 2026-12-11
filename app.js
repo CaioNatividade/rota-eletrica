@@ -297,6 +297,7 @@ function renderCatalog() {
         const isCompared = compareIds.includes(product.id);
         const isTopPick = sortBy === "match" && index === 0 && items.length > 1;
         const img = resolveProductImage(product);
+        const store = detectStore(product.url);
         const matchLabel =
           matchScore >= 90
             ? "Top Match"
@@ -323,7 +324,7 @@ function renderCatalog() {
         }
         if (product.rating) {
           metaParts.push(
-            `<span class="rating-pill" title="Avaliação média no Mercado Livre">★ ${numberFmt.format(product.rating)}${product.reviews ? ` <small>(${escapeHtml(product.reviews)})</small>` : ""}</span>`,
+            `<span class="rating-pill" title="Avaliação média (${escapeHtml(store.name)})">★ ${numberFmt.format(product.rating)}${product.reviews ? ` <small>(${escapeHtml(product.reviews)})</small>` : ""}</span>`,
           );
         }
         const metaRowHtml = metaParts.length
@@ -340,7 +341,7 @@ function renderCatalog() {
           ${metaRowHtml}
 
           <p class="price">${money.format(product.price)} <small>referência</small></p>
-          <p class="price-installment">ou 12x de ${installment} sem juros no ML</p>
+          <p class="price-installment">ou até 12x de ${installment} (${escapeHtml(store.short)})</p>
 
           <div class="calc-strip" title="Cálculos baseados no seu perfil de peso e terreno">
             <div>
@@ -375,7 +376,7 @@ function renderCatalog() {
           </details>
 
           <div class="card-actions">
-            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="vitrine-card" data-track-label="${escapeHtml(product.name)}">Conferir oferta no ML <span>↗</span></a>
+            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="vitrine-card" data-track-label="${escapeHtml(product.name)}">${escapeHtml(store.cta)} <span>↗</span></a>
             <button type="button" class="compare-btn" data-compare="${escapeHtml(product.id)}" aria-pressed="${isCompared}">
               ${isCompared ? "✓ Comparar" : "+ Comparar"}
             </button>
@@ -506,7 +507,7 @@ function openCompareModal() {
     {
       label: "Link",
       render: (s, isWinner) =>
-        `<a class="button ${isWinner ? "lime" : ""}" href="${escapeHtml(s.product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="compare-modal" data-track-label="${escapeHtml(s.product.name)}">Conferir oferta no ML ↗</a>`,
+        `<a class="button ${isWinner ? "lime" : ""}" href="${escapeHtml(s.product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="compare-modal" data-track-label="${escapeHtml(s.product.name)}">${escapeHtml(detectStore(s.product.url).cta)} ↗</a>`,
     },
   ];
 
@@ -846,19 +847,20 @@ function renderKit() {
     (item) => kitFilter === "all" || item.contranRequired,
   );
   grid.innerHTML = list
-    .map(
-      (item) => `
+    .map((item) => {
+      const store = detectStore(item.url);
+      return `
     <article class="kit-card">
       <div class="badges-row">
         <span class="badge ${item.contranRequired ? "badge-ok" : ""}">${escapeHtml(item.forLabel)}</span>
       </div>
       <h3>${escapeHtml(item.name)}</h3>
       <p class="kit-why">${escapeHtml(item.why)}</p>
-      <p class="price">${money.format(item.price)} <small>média no ML</small></p>
-      <a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="sponsored noopener" data-track-origin="kit-essencial" data-track-label="${escapeHtml(item.name)}">Ver oferta no Mercado Livre <span>↗</span></a>
+      <p class="price">${money.format(item.price)} <small>média (${escapeHtml(store.short)})</small></p>
+      <a class="button" href="${escapeHtml(item.url)}" target="_blank" rel="sponsored noopener" data-track-origin="kit-essencial" data-track-label="${escapeHtml(item.name)}">${escapeHtml(store.cta)} <span>↗</span></a>
     </article>
-  `,
-    )
+  `;
+    })
     .join("");
 
   byId("kitFilters")

@@ -109,7 +109,7 @@
   </footer>
 
   <script src="../produtos.js?v=20261211d"></script>
-  <script src="../calc.js?v=20261210d"></script>
+  <script src="../calc.js?v=20261211c"></script>
   <script>
     const profile = { riderWeight: 75, terrain: 'hills', kwhPrice: 0.85 };
     const ranked = products
@@ -130,7 +130,7 @@
             <h3>${escapeHtml(p.name)}</h3>
             <p class="price">${money.format(p.price)} <small>referência</small></p>
             <div class="card-actions">
-              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-subidas" data-track-label="${escapeHtml(p.name)}">Conferir oferta no ML <span>↗</span></a>
+              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-subidas" data-track-label="${escapeHtml(p.name)}">${escapeHtml(detectStore(p.url).cta)} <span>↗</span></a>
             </div>
           </div>
         </article>`;

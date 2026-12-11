@@ -137,7 +137,7 @@
   </footer>
 
   <script src="../produtos.js?v=20261211d"></script>
-  <script src="../calc.js?v=20261210d"></script>
+  <script src="../calc.js?v=20261211c"></script>
   <script>
     const list = products.filter(p => p.type === 'Bike elétrica' && p.contran !== 'ciclomotor');
     const profile = { riderWeight: 75, terrain: 'mixed', kwhPrice: 0.85 };
@@ -161,7 +161,7 @@
               <div><strong>${escapeHtml(p.speed)}</strong><span>Velocidade</span></div>
             </div>
             <div class="card-actions">
-              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-sem-cnh" data-track-label="${escapeHtml(p.name)}">Conferir oferta no ML <span>↗</span></a>
+              <a class="button lime" href="${escapeHtml(p.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-sem-cnh" data-track-label="${escapeHtml(p.name)}">${escapeHtml(detectStore(p.url).cta)} <span>↗</span></a>
             </div>
           </div>
         </article>`;

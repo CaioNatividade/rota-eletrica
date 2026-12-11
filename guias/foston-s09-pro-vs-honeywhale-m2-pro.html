@@ -89,7 +89,7 @@
         <div class="footer-brand">
           <a href="../index.html" class="brand">↯ ROTA<span>ELÉTRICA</span></a>
           <p>Comparador independente de mobilidade elétrica com foco em física aplicada (Wh, autonomia real e W/kg).</p>
-          <p class="footer-note">Comparativo técnico independente. Links externos podem gerar comissão de afiliado sem custo extra para você. Preços e disponibilidade sujeitos a alteração no Mercado Livre.</p>
+          <p class="footer-note">Comparativo técnico independente. Links externos podem gerar comissão de afiliado sem custo extra para você. Preços e disponibilidade sujeitos a alteração nas lojas parceiras.</p>
         </div>
         <div class="footer-col">
           <h3>Navegação</h3>
@@ -119,7 +119,7 @@
   </footer>
 
   <script src="../produtos.js?v=20261211d"></script>
-  <script src="../calc.js?v=20261210d"></script>
+  <script src="../calc.js?v=20261211c"></script>
   <script>
     const a = products.find(p => p.id === 'foston-s09-pro');
     const b = products.find(p => p.id === 'honeywhale-m2-pro');
@@ -141,7 +141,7 @@
             <tr><th>Peso</th><td class="best">${a.weight} kg</td><td>${b.weight} kg</td></tr>
             <tr><th>Pneus e Suspensão</th><td>${escapeHtml(a.wheels)} · ${escapeHtml(a.suspension)}</td><td class="best">${escapeHtml(b.wheels)} · ${escapeHtml(b.suspension)}</td></tr>
             <tr><th>CONTRAN 996/2023</th><td>Autopropelido (Sem CNH)</td><td>Autopropelido (Sem CNH)</td></tr>
-            <tr><th>Oferta</th><td><a class="button lime" href="${escapeHtml(a.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(a.name)}">Conferir oferta no ML ↗</a></td><td><a class="button lime" href="${escapeHtml(b.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(b.name)}">Conferir oferta no ML ↗</a></td></tr>
+            <tr><th>Oferta</th><td><a class="button lime" href="${escapeHtml(a.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(a.name)}">${escapeHtml(detectStore(a.url).cta)} ↗</a></td><td><a class="button lime" href="${escapeHtml(b.url)}" target="_blank" rel="sponsored noopener" data-track-origin="guia-duelo" data-track-label="${escapeHtml(b.name)}">${escapeHtml(detectStore(b.url).cta)} ↗</a></td></tr>
           </tbody>
         </table>`;
     }

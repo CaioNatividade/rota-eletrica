@@ -150,6 +150,26 @@ function getContranBadge(contran, short = false) {
   };
 }
 
+function detectStore(url) {
+  const u = String(url || "").toLowerCase();
+  if (u.includes("mercadolivre.") || u.includes("mercadolibre.") || u.includes("meli.la")) {
+    return { id: "ml", name: "Mercado Livre", short: "ML", cta: "Conferir oferta no ML" };
+  }
+  if (u.includes("amazon.") || u.includes("amzn.to")) {
+    return { id: "amazon", name: "Amazon", short: "Amazon", cta: "Conferir na Amazon" };
+  }
+  if (u.includes("shopee.")) {
+    return { id: "shopee", name: "Shopee", short: "Shopee", cta: "Conferir na Shopee" };
+  }
+  if (u.includes("magazineluiza.") || u.includes("magalu.") || u.includes("parceiromagalu.")) {
+    return { id: "magalu", name: "Magalu", short: "Magalu", cta: "Conferir na Magalu" };
+  }
+  if (u.includes("aliexpress.")) {
+    return { id: "aliexpress", name: "AliExpress", short: "AliExpress", cta: "Conferir no AliExpress" };
+  }
+  return { id: "loja", name: "loja parceira", short: "loja", cta: "Conferir oferta na loja" };
+}
+
 function resolveProductImage(product, basePath = "") {
   const fallback = basePath + (product.fallbackImage || "bike.webp");
   if (product.localImage) {
@@ -219,6 +239,7 @@ function initTracking() {
       trackEvent("affiliate_click", {
         origin: offerLink.dataset.trackOrigin,
         label: offerLink.dataset.trackLabel || "",
+        store: detectStore(offerLink.href).id,
         url: offerLink.href,
       });
       return;
