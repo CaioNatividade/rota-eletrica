@@ -1,10 +1,14 @@
-name: Sincronizar Catálogo (Google Sheets)
+name: Sincronizar Catálogo (Google Sheets + Mercado Livre)
 
 on:
   workflow_dispatch:
   schedule:
-    # Todo dia às 06:00 (horário de Brasília, UTC-3)
-    - cron: "0 9 * * *"
+    # 06:00 e 18:00 (horário de Brasília, UTC-3)
+    - cron: "0 9,21 * * *"
+
+concurrency:
+  group: sync-catalogo
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,10 +25,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Sincronizar produtos.js a partir da planilha
+      - name: Sincronizar catálogo e consultar API do Mercado Livre
+        id: sync
         env:
           GOOGLE_SHEETS_API_KEY: ${{ secrets.GOOGLE_SHEETS_API_KEY }}
           CATALOG_SHEET_ID: ${{ vars.CATALOG_SHEET_ID || '1FAbSXen4J852UcX-But9yDAdb2L0F7g0347OERoFoGk' }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ALERT_DROP_PCT: ${{ vars.ALERT_DROP_PCT || '8' }}
         run: |
           if [ -n "$GOOGLE_SHEETS_API_KEY" ]; then
             node scripts/sync-catalogo.mjs --source api
@@ -32,14 +43,23 @@ jobs:
             node scripts/sync-catalogo.mjs --source public-csv
           fi
 
+      - name: Atualizar ML_REFRESH_TOKEN rotacionado (se aplicável)
+        if: steps.sync.outputs.new_refresh_token != '' && env.GH_SECRETS_TOKEN != ''
+        env:
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+          NEW_TOKEN: ${{ steps.sync.outputs.new_refresh_token }}
+        run: |
+          printf '%s' "$NEW_TOKEN" | gh secret set ML_REFRESH_TOKEN --repo "${{ github.repository }}"
+
       - name: Commit e push se houver alterações
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet produtos.js index.html guias/; then
+          if git diff --quiet produtos.js index.html guias/ data/price-history.json; then
             echo "Nenhuma alteração no catálogo."
             exit 0
           fi
-          git add produtos.js index.html guias/
-          git commit -m "chore(catalogo): sincronizar produtos via Google Sheets"
+          git add produtos.js index.html guias/ data/price-history.json
+          git commit -m "chore(catalogo): sincronizar preços e disponibilidade"
           git push

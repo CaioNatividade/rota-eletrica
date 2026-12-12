@@ -274,6 +274,10 @@ function renderCatalog() {
   });
 
   items.sort((a, b) => {
+    const aUnavail = a.product.available === false ? 1 : 0;
+    const bUnavail = b.product.available === false ? 1 : 0;
+    if (aUnavail !== bUnavail) return aUnavail - bUnavail;
+
     if (sortBy === "price-asc") return a.product.price - b.product.price;
     if (sortBy === "range-desc")
       return b.metrics.realRange - a.metrics.realRange;
@@ -295,9 +299,20 @@ function renderCatalog() {
     items
       .map(({ product, metrics, matchScore }, index) => {
         const isCompared = compareIds.includes(product.id);
-        const isTopPick = sortBy === "match" && index === 0 && items.length > 1;
+        const isUnavailable = product.available === false;
+        const isTopPick =
+          !isUnavailable && sortBy === "match" && index === 0 && items.length > 1;
         const img = resolveProductImage(product);
         const store = detectStore(product.url);
+        const hasDiscount =
+          typeof product.originalPrice === "number" &&
+          product.originalPrice > product.price;
+        const discountPct = hasDiscount
+          ? Math.round(
+              ((product.originalPrice - product.price) / product.originalPrice) *
+                100,
+            )
+          : 0;
         const matchLabel =
           matchScore >= 90
             ? "Top Match"
@@ -319,6 +334,9 @@ function renderCatalog() {
       }`;
 
         const metaParts = [];
+        if (isUnavailable) {
+          metaParts.push(`<span class="unavailable-pill">Indisponível no momento</span>`);
+        }
         if (product.coringaTag) {
           metaParts.push(`<span class="coringa-tag">${escapeHtml(product.coringaTag)}</span>`);
         }
@@ -331,8 +349,12 @@ function renderCatalog() {
           ? `<div class="card-meta-row">${metaParts.join("")}</div>`
           : "";
 
+        const priceHtml = hasDiscount
+          ? `<p class="price"><span class="price-old">${money.format(product.originalPrice)}</span> ${money.format(product.price)} <span class="discount-pill">-${discountPct}%</span></p>`
+          : `<p class="price">${money.format(product.price)} <small>referência</small></p>`;
+
         return `
-      <article class="product ${isTopPick ? "product-top-pick" : ""}">
+      <article class="product ${isTopPick ? "product-top-pick" : ""} ${isUnavailable ? "product-unavailable" : ""}">
         ${isTopPick ? `<div class="top-pick-banner">★ Melhor escolha pro seu perfil</div>` : ""}
         ${photoHtml}
         <div class="product-body">
@@ -340,8 +362,8 @@ function renderCatalog() {
           <h3>${escapeHtml(product.name)}</h3>
           ${metaRowHtml}
 
-          <p class="price">${money.format(product.price)} <small>referência</small></p>
-          <p class="price-installment">ou até 12x de ${installment} (${escapeHtml(store.short)})</p>
+          ${priceHtml}
+          <p class="price-installment">${isUnavailable ? `Anúncio pausado ou sem estoque (${escapeHtml(store.short)})` : `ou até 12x de ${installment} (${escapeHtml(store.short)})`}</p>
 
           <div class="calc-strip" title="Cálculos baseados no seu perfil de peso e terreno">
             <div>
@@ -376,7 +398,7 @@ function renderCatalog() {
           </details>
 
           <div class="card-actions">
-            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="vitrine-card" data-track-label="${escapeHtml(product.name)}">${escapeHtml(store.cta)} <span>↗</span></a>
+            <a class="button" href="${escapeHtml(product.url)}" target="_blank" rel="sponsored noopener" data-track-origin="vitrine-card" data-track-label="${escapeHtml(product.name)}">${escapeHtml(isUnavailable ? "Conferir anúncio" : store.cta)} <span>↗</span></a>
             <button type="button" class="compare-btn" data-compare="${escapeHtml(product.id)}" aria-pressed="${isCompared}">
               ${isCompared ? "✓ Comparar" : "+ Comparar"}
             </button>
@@ -877,7 +899,21 @@ byId("kitFilters").addEventListener("click", (event) => {
   renderKit();
 });
 
+function renderCatalogUpdatedNote() {
+  if (typeof catalogMeta === "undefined" || !catalogMeta?.updatedAt) return;
+  const banner = document.querySelector(".demo-banner");
+  if (!banner) return;
+  const parts = String(catalogMeta.updatedAt).split("-");
+  if (parts.length !== 3) return;
+  const brDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+  const span = document.createElement("span");
+  span.className = "catalog-updated";
+  span.textContent = ` Última verificação: ${brDate}.`;
+  banner.appendChild(span);
+}
+
 setupPromoLinks();
+renderCatalogUpdatedNote();
 updateProfileLabels();
 renderCatalog();
 renderCompareBar();

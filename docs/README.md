@@ -8,6 +8,7 @@ Esta pasta reúne a documentação técnica do **Rota Elétrica**, uma aplicaç�
 - [Motor de Física, Matchmaker e CONTRAN](motor-fisica-e-matchmaker.md) — Fórmulas exatas de `calcMetrics`, algoritmo de recomendação `computeMatchScores`, classificação CONTRAN 996/2023 e calculadora de bateria.
 - [Catálogo e Schema de Dados](catalogo-e-dados.md) — Estrutura de `products` e `accessories` em `produtos.js`, regras de fallback de imagens e destaques `coringa`.
 - [Atualização do Catálogo via Google Sheets](atualizacao-via-sheets.md) — Tutorial de manutenção de preços, links e novos produtos usando a planilha `Catálogo Rota Elétrica`.
+- [Integração com a API do Mercado Livre e Telegram](integracao-mercadolivre-api.md) — Atualização automática de preços/descontos, monitoramento de estoque, pré-cadastro CLI e Radar de Ofertas.
 - [Rastreamento, Afiliados e SEO](tracking-e-seo.md) — Sistema `trackEvent` / `initTracking`, compliance de links patrocinados, meta tags sociais e guias estáticos.
 
 ## Princípios Técnicos

@@ -1,21 +1,24 @@
 #!/usr/bin/env node
 /**
- * Sincroniza o catálogo do Rota Elétrica (produtos.js + cache-buster nos HTMLs)
- * a partir da planilha Google Sheets "Catálogo Rota Elétrica".
+ * Sincroniza o catálogo do Rota Elétrica (produtos.js + data/price-history.json + ?v= nos HTMLs)
+ * a partir da planilha Google Sheets "Catálogo Rota Elétrica", com enriquecimento opcional
+ * via API oficial do Mercado Livre e alertas de queda de preço no Telegram.
  *
- * Modos de leitura:
+ * Modos de leitura da planilha:
  *   1. CLI `gsheets` (padrão local):
  *        node scripts/sync-catalogo.mjs
- *   2. Google Sheets API v4 (GitHub Actions com secret GOOGLE_SHEETS_API_KEY):
+ *   2. Google Sheets API v4:
  *        GOOGLE_SHEETS_API_KEY=... node scripts/sync-catalogo.mjs --source api
- *   3. CSV público (planilha compartilhada como "Qualquer pessoa com o link pode ver"):
+ *   3. CSV público:
  *        node scripts/sync-catalogo.mjs --source public-csv
- *   4. Arquivo JSON local (testes / offline):
- *        node scripts/sync-catalogo.mjs --input caminho/arquivo.json
+ *   4. Arquivos JSON locais:
+ *        node scripts/sync-catalogo.mjs --veiculos v.json --acessorios a.json
  *
  * Flags:
- *   --dry-run   Valida e exibe o resumo das alterações sem gravar arquivos.
- *   --no-bump   Não altera a query string ?v= nos arquivos HTML.
+ *   --dry-run    Valida e exibe o resumo sem gravar arquivos nem enviar alertas.
+ *   --no-bump    Não altera a query string ?v= nos arquivos HTML.
+ *   --enrich-ml  Força consulta à API do Mercado Livre.
+ *   --no-ml      Pula consulta à API do Mercado Livre mesmo com credenciais presentes.
  */
 
 import fs from "node:fs";
@@ -23,6 +26,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { getMlAccessToken, fetchMlSnapshot } from "./ml-api.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
@@ -44,6 +48,7 @@ function parseArgs(argv) {
   const opts = {
     dryRun: false,
     noBump: false,
+    enrichMl: null,
     source: null,
     input: null,
     veiculosFile: null,
@@ -54,6 +59,8 @@ function parseArgs(argv) {
     const arg = argv[i];
     if (arg === "--dry-run") opts.dryRun = true;
     else if (arg === "--no-bump") opts.noBump = true;
+    else if (arg === "--enrich-ml") opts.enrichMl = true;
+    else if (arg === "--no-ml") opts.enrichMl = false;
     else if (arg === "--source") opts.source = argv[++i];
     else if (arg === "--input") opts.input = argv[++i];
     else if (arg === "--veiculos") opts.veiculosFile = argv[++i];
@@ -174,8 +181,8 @@ async function loadSheetData(opts) {
     };
   }
   const [veiculos, acessorios] = await Promise.all([
-    fetchTab(opts, "Veiculos", "A1:AF500"),
-    fetchTab(opts, "Acessorios", "A1:I500"),
+    fetchTab(opts, "Veiculos", "A1:AG500"),
+    fetchTab(opts, "Acessorios", "A1:J500"),
   ]);
   return { veiculos, acessorios };
 }
@@ -218,9 +225,7 @@ function parseNumber(val) {
   if (typeof val === "number") return Number.isFinite(val) ? val : null;
   let s = String(val).trim();
   if (!s) return null;
-  // Remove currency symbols and spaces
   s = s.replace(/R\$/gi, "").replace(/\s+/g, "");
-  // Handle pt-BR formatting like 5.039,39 or 10,4
   if (s.includes(",") && s.includes(".")) {
     s = s.replace(/\./g, "").replace(",", ".");
   } else if (s.includes(",")) {
@@ -248,7 +253,7 @@ function findLocalImage(id) {
   return null;
 }
 
-function buildProducts(rows, errors) {
+export function buildProducts(rows, errors) {
   const seenIds = new Set();
   const products = [];
   let localImagesCount = 0;
@@ -395,6 +400,9 @@ function buildProducts(rows, errors) {
     if (r.imageCredit) {
       product.imageCredit = r.imageCredit;
     }
+    if (r.mlId) {
+      product.mlId = r.mlId;
+    }
 
     product.url = url;
     products.push(product);
@@ -403,7 +411,7 @@ function buildProducts(rows, errors) {
   return { products, localImagesCount };
 }
 
-function buildAccessories(rows, errors) {
+export function buildAccessories(rows, errors) {
   const seenIds = new Set();
   const accessories = [];
 
@@ -431,7 +439,7 @@ function buildAccessories(rows, errors) {
       errors.push(`${ctx}: 'url' deve começar com https://.`);
     }
 
-    accessories.push({
+    const item = {
       id,
       name: r.name,
       forType: r.forType || "all",
@@ -440,10 +448,179 @@ function buildAccessories(rows, errors) {
       price,
       why: r.why || "",
       url: r.url,
-    });
+    };
+    if (r.mlId) item.mlId = r.mlId;
+    accessories.push(item);
   }
 
   return accessories;
+}
+
+export async function enrichWithMercadoLivre(
+  items,
+  accessToken,
+  { fetchFn = fetch, todayIso = new Date().toISOString().slice(0, 10) } = {},
+) {
+  const stats = {
+    checked: 0,
+    updatedPrices: 0,
+    updatedImages: 0,
+    updatedReviews: 0,
+    unavailable: [],
+    errors: [],
+  };
+
+  for (const item of items) {
+    if (!item.mlId) continue;
+    stats.checked++;
+
+    const snap = await fetchMlSnapshot(item.mlId, accessToken, fetchFn);
+    if (!snap || snap.errorStatus) {
+      stats.errors.push(`${item.id} (${item.mlId}): HTTP ${snap?.errorStatus || "erro"}`);
+      continue;
+    }
+
+    if (snap.price !== null && snap.price > 0) {
+      if (snap.price !== item.price) stats.updatedPrices++;
+      item.price = snap.price;
+      item.priceUpdatedAt = todayIso;
+    }
+
+    if (snap.originalPrice && snap.originalPrice > item.price) {
+      item.originalPrice = snap.originalPrice;
+    } else {
+      delete item.originalPrice;
+    }
+
+    if (snap.available === false) {
+      item.available = false;
+      stats.unavailable.push(`${item.id} (${item.mlId}, status=${snap.status || "n/a"})`);
+    } else if (snap.available === true) {
+      delete item.available;
+    }
+
+    // Só preenche foto via API se não houver localImage nem imageUrl manual na planilha
+    if (!item.localImage && !item.imageUrl && snap.imageUrl) {
+      item.imageUrl = snap.imageUrl;
+      stats.updatedImages++;
+    }
+
+    // Só preenche avaliações via API se não houver nota manual na planilha
+    if (!item.rating && snap.rating) {
+      item.rating = snap.rating;
+      if (snap.reviews) item.reviews = snap.reviews;
+      stats.updatedReviews++;
+    }
+  }
+
+  return stats;
+}
+
+export function updatePriceHistoryAndDetectDeals(
+  products,
+  prevHistory = {},
+  {
+    todayIso = new Date().toISOString().slice(0, 10),
+    alertDropPct = Number(process.env.ALERT_DROP_PCT) || 8,
+  } = {},
+) {
+  const nextHistory = { ...prevHistory };
+  const deals = [];
+
+  for (const p of products) {
+    if (!p.price || p.price <= 0) continue;
+    const prev = prevHistory[p.id];
+
+    if (prev && p.available !== false) {
+      const dropFromLast =
+        prev.lastPrice > 0 ? ((prev.lastPrice - p.price) / prev.lastPrice) * 100 : 0;
+      const isNewMin =
+        prev.minPrice > 0 && p.price <= prev.minPrice * 0.97;
+
+      if (dropFromLast >= alertDropPct || isNewMin) {
+        deals.push({
+          product: p,
+          previousPrice: prev.lastPrice,
+          previousMin: prev.minPrice,
+          newPrice: p.price,
+          dropPct: Math.round(
+            Math.max(
+              dropFromLast,
+              prev.minPrice > 0 ? ((prev.minPrice - p.price) / prev.minPrice) * 100 : 0,
+            ),
+          ),
+          isNewMin,
+        });
+      }
+    }
+
+    const minPrice = prev?.minPrice ? Math.min(prev.minPrice, p.price) : p.price;
+    nextHistory[p.id] = {
+      lastPrice: p.price,
+      minPrice,
+      updatedAt: todayIso,
+    };
+  }
+
+  return { nextHistory, deals };
+}
+
+function escapeTelegramHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+export function formatTelegramAlert(deal) {
+  const { product, previousPrice, newPrice, dropPct, isNewMin } = deal;
+  const brl = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
+  });
+  const rPerWh =
+    product.energyWh > 0
+      ? (newPrice / product.energyWh).toLocaleString("pt-BR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        })
+      : null;
+
+  const badge = isNewMin ? "🔥 <b>MENOR PREÇO HISTÓRICO</b>" : "📉 <b>QUEDA DE PREÇO</b>";
+  const lines = [
+    badge,
+    ``,
+    `<b>${escapeTelegramHtml(product.name)}</b>`,
+    `De <s>${brl.format(previousPrice)}</s> por <b>${brl.format(newPrice)}</b> (-${dropPct}%)`,
+    `⚡ ${product.energyWh} Wh · ${escapeTelegramHtml(product.motor)}${rPerWh ? ` · R$ ${rPerWh}/Wh` : ""}`,
+    ``,
+    `👉 <a href="${escapeTelegramHtml(product.url)}">Ver oferta agora</a>`,
+  ];
+  return lines.join("\n");
+}
+
+async function sendTelegramDeals(deals, env = process.env, fetchFn = fetch) {
+  const token = (env.TELEGRAM_BOT_TOKEN || "").trim();
+  const chatId = (env.TELEGRAM_CHAT_ID || "").trim();
+  if (!token || !chatId || !deals.length) return 0;
+
+  let sent = 0;
+  for (const deal of deals) {
+    const res = await fetchFn(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: formatTelegramAlert(deal),
+        parse_mode: "HTML",
+        disable_web_page_preview: false,
+      }),
+    });
+    if (res.ok) sent++;
+    else console.warn(`Aviso: falha ao enviar alerta Telegram para ${deal.product.id} (HTTP ${res.status}).`);
+  }
+  return sent;
 }
 
 function loadExistingCatalog() {
@@ -461,10 +638,27 @@ function loadExistingCatalog() {
   };
 }
 
-function formatProdutosJs(products, accessories) {
+function loadPriceHistory() {
+  const histPath = path.join(ROOT_DIR, "data", "price-history.json");
+  if (!fs.existsSync(histPath)) return {};
+  return JSON.parse(fs.readFileSync(histPath, "utf8"));
+}
+
+function savePriceHistory(history) {
+  const dir = path.join(ROOT_DIR, "data");
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "price-history.json"),
+    JSON.stringify(history, null, 2) + "\n",
+    "utf8",
+  );
+}
+
+function formatProdutosJs(products, accessories, meta) {
   return (
     `// Arquivo gerado automaticamente por scripts/sync-catalogo.mjs\n` +
-    `// Fonte: Google Sheets "Catálogo Rota Elétrica"\n\n` +
+    `// Fonte: Google Sheets "Catálogo Rota Elétrica" + API Mercado Livre (opcional)\n\n` +
+    `const catalogMeta = ${JSON.stringify(meta, null, 2)};\n\n` +
     `const products = ${JSON.stringify(products, null, 2)};\n\n` +
     `const accessories = ${JSON.stringify(accessories, null, 2)};\n`
   );
@@ -552,26 +746,111 @@ async function main() {
     process.exit(1);
   }
 
+  // Enriquecimento opcional via API do Mercado Livre
+  const todayIso = new Date().toISOString().slice(0, 10);
+  let mlSynced = false;
+  const shouldTryMl =
+    opts.enrichMl !== false &&
+    (opts.enrichMl === true ||
+      Boolean(process.env.ML_ACCESS_TOKEN || (process.env.ML_CLIENT_ID && process.env.ML_CLIENT_SECRET)));
+
+  if (shouldTryMl) {
+    try {
+      const auth = await getMlAccessToken(process.env);
+      if (auth?.accessToken) {
+        console.log(`Autenticado na API do Mercado Livre (${auth.source}). Enriquecendo itens...`);
+
+        // Persistir refresh_token rotacionado para o GitHub Actions atualizar a secret
+        if (auth.newRefreshToken && process.env.GITHUB_OUTPUT) {
+          console.log(`::add-mask::${auth.newRefreshToken}`);
+          fs.appendFileSync(
+            process.env.GITHUB_OUTPUT,
+            `new_refresh_token=${auth.newRefreshToken}\n`,
+            "utf8",
+          );
+        }
+
+        const mlVehicles = await enrichWithMercadoLivre(products, auth.accessToken, { todayIso });
+        const mlAcc = await enrichWithMercadoLivre(accessories, auth.accessToken, { todayIso });
+        mlSynced = true;
+
+        console.log(
+          `API ML: ${mlVehicles.checked + mlAcc.checked} consultados | ${mlVehicles.updatedPrices + mlAcc.updatedPrices} preços atualizados | ${mlVehicles.updatedImages} fotos | ${mlVehicles.updatedReviews} avaliações`,
+        );
+        const allUnavail = [...mlVehicles.unavailable, ...mlAcc.unavailable];
+        if (allUnavail.length) {
+          console.warn(`  ! Indisponíveis no ML (${allUnavail.length}): ${allUnavail.join(", ")}`);
+        }
+        const allErrs = [...mlVehicles.errors, ...mlAcc.errors];
+        if (allErrs.length) {
+          console.warn(`  ! Avisos da API ML (${allErrs.length}): ${allErrs.join("; ")}`);
+        }
+      }
+    } catch (mlErr) {
+      console.warn(`Aviso: erro na API do Mercado Livre (${mlErr.message}). Seguindo com dados da planilha.`);
+    }
+  } else {
+    console.log("API do Mercado Livre: ignorada (sem credenciais ou --no-ml).");
+  }
+
   const prev = loadExistingCatalog();
   printDiffSummary(prev, { products, accessories });
   console.log(`Imagens locais detectadas em images/: ${localImagesCount}`);
 
-  const nextContent = formatProdutosJs(products, accessories);
-  const outPath = path.join(ROOT_DIR, "produtos.js");
-  const prevContent = fs.existsSync(outPath) ? fs.readFileSync(outPath, "utf8") : "";
+  // Histórico de preços e detecção de quedas (Radar de Ofertas)
+  const prevHistory = loadPriceHistory();
+  const { nextHistory, deals } = updatePriceHistoryAndDetectDeals(products, prevHistory, {
+    todayIso,
+  });
+
+  if (deals.length) {
+    console.log(`\nOfertas detectadas (${deals.length}):`);
+    for (const d of deals) {
+      console.log(
+        `  * ${d.product.name}: R$ ${d.previousPrice} -> R$ ${d.newPrice} (-${d.dropPct}%${d.isNewMin ? ", menor histórico" : ""})`,
+      );
+    }
+  }
+
+  const meta = {
+    updatedAt: todayIso,
+    mlSynced,
+  };
+
+  // Preserva updatedAt anterior se o conteúdo dos arrays não mudou (evita commits vazios)
+  const prevContent = fs.existsSync(path.join(ROOT_DIR, "produtos.js"))
+    ? fs.readFileSync(path.join(ROOT_DIR, "produtos.js"), "utf8")
+    : "";
+  const prevBodiesEqual =
+    JSON.stringify(prev.products) === JSON.stringify(products) &&
+    JSON.stringify(prev.accessories) === JSON.stringify(accessories) &&
+    prevContent.includes("const catalogMeta =");
 
   if (opts.dryRun) {
     console.log("\n[dry-run] Validação OK. Nenhum arquivo foi modificado.");
     return;
   }
 
-  if (nextContent === prevContent) {
+  const prevHistStr = JSON.stringify(prevHistory, null, 2) + "\n";
+  const nextHistStr = JSON.stringify(nextHistory, null, 2) + "\n";
+  if (prevHistStr !== nextHistStr) {
+    savePriceHistory(nextHistory);
+    console.log("data/price-history.json atualizado.");
+  }
+
+  if (deals.length) {
+    const sent = await sendTelegramDeals(deals);
+    if (sent > 0) console.log(`Telegram: ${sent} alerta(s) enviado(s).`);
+  }
+
+  if (prevBodiesEqual) {
     console.log("\nprodutos.js já está atualizado. Nenhuma alteração necessária.");
     return;
   }
 
-  fs.writeFileSync(outPath, nextContent, "utf8");
-  console.log(`\nprodutos.js atualizado com sucesso.`);
+  const nextContent = formatProdutosJs(products, accessories, meta);
+  fs.writeFileSync(path.join(ROOT_DIR, "produtos.js"), nextContent, "utf8");
+  console.log("\nprodutos.js atualizado com sucesso.");
 
   if (!opts.noBump) {
     const { nextVer, updatedFiles } = bumpCacheBusters();
@@ -579,7 +858,13 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("Falha na sincronização:", err.message || err);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error("Falha na sincronização:", err.message || err);
+    process.exit(1);
+  });
+}

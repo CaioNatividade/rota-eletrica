@@ -1,5 +1,10 @@
 // Arquivo gerado automaticamente por scripts/sync-catalogo.mjs
-// Fonte: Google Sheets "Catálogo Rota Elétrica"
+// Fonte: Google Sheets "Catálogo Rota Elétrica" + API Mercado Livre (opcional)
+
+const catalogMeta = {
+  "updatedAt": "2026-12-11",
+  "mlSynced": false
+};
 
 const products = [
   {
@@ -31,6 +36,7 @@ const products = [
     "description": "Um dos melhores custos-benefícios de entrada: leve (13,5 kg), dobrável e com pneus sólidos antifuro para trajetos planos.",
     "fallbackImage": "scooter.webp",
     "imageUrl": "https://http2.mlstatic.com/D_NQ_NP_956101-MLA95497932360_102025-O.webp",
+    "mlId": "p:MLB23525587",
     "url": "https://s.shopee.com.br/gSKxgaOMV"
   },
   {
@@ -120,6 +126,64 @@ const products = [
     "url": "https://s.shopee.com.br/6fjY6nOnWS"
   },
   {
+    "id": "atrio-miami-350w",
+    "name": "Atrio Miami Aro 26",
+    "type": "Bike elétrica",
+    "price": 5799,
+    "range": 90,
+    "autonomy": "Até 90 km (PAS Eco)",
+    "voltage": 36,
+    "capacity": 7.8,
+    "batteries": 1,
+    "energyWh": 281,
+    "energy": "281 Wh",
+    "motorW": 350,
+    "motor": "350W (Shimano 6V)",
+    "speedKmh": 25,
+    "speed": "25 km/h",
+    "wheels": "26\" (Urbana Retrô)",
+    "brakes": "V-Brake",
+    "suspension": "Rígida",
+    "weight": 23,
+    "weightload": "23 kg / 100 kg",
+    "mode": "pas",
+    "contran": "bike",
+    "removable": true,
+    "description": "Bicicleta elétrica tradicional (pedal assistido Shimano 6V) e leve (23 kg), ótima para quem quer pedalar com ajuda no dia a dia.",
+    "fallbackImage": "urban.webp",
+    "mlId": "p:MLB39793414",
+    "url": "https://meli.la/2WT3Ftb"
+  },
+  {
+    "id": "m10-plus-lambo",
+    "name": "M10 Plus (Lambo)",
+    "type": "Bike elétrica",
+    "price": 5039,
+    "range": 60,
+    "autonomy": "60–65 km",
+    "voltage": 48,
+    "capacity": 13,
+    "batteries": 1,
+    "energyWh": 624,
+    "energy": "624 Wh",
+    "motorW": 1000,
+    "motor": "1000W",
+    "speedKmh": 32,
+    "speed": "32 km/h (45 desbl.)",
+    "wheels": "26\" x 4.0",
+    "brakes": "Disco Mecânico",
+    "suspension": "Dianteira",
+    "weight": null,
+    "weightload": "— / 150 kg",
+    "mode": "both",
+    "contran": "autopropelido",
+    "removable": false,
+    "description": "Fat bike aro 26\" com motor de 1000W e boa reserva de energia (624 Wh), versátil para asfalto irregular e trechos de terra.",
+    "fallbackImage": "bike.webp",
+    "mlId": "MLB4819067365",
+    "url": "https://meli.la/1EuSZzP"
+  },
+  {
     "id": "eskute-e6",
     "name": "Eskute E6",
     "type": "Bike elétrica",
@@ -150,6 +214,7 @@ const products = [
     "imageUrl": "https://images.tcdn.com.br/img/img_prod/394779/bicicleta_eletrica_1000w_eskute_e6_48v_20ah_1_20261014150133_2eebd0a28415.jpg",
     "imageSource": "https://www.lojagtsm1.com.br/bicicletas/bicicleta-eletrica-1000w-eskute-e6-48v-20ah",
     "imageCredit": "Loja GTS M1",
+    "mlId": "p:MLB81448795",
     "url": "https://meli.la/1avAuo4"
   },
   {
@@ -178,6 +243,7 @@ const products = [
     "removable": true,
     "description": "Visual estilo moto com até 1500W de pico (80 Nm), bateria removível de 749 Wh e suspensão dupla para pisos variados.",
     "fallbackImage": "bike.webp",
+    "mlId": "MLB7848552146",
     "url": "https://meli.la/2aq2F6k"
   },
   {
@@ -206,6 +272,7 @@ const products = [
     "removable": false,
     "description": "Fat bike de 960 Wh com freios hidráulicos e suspensão dupla, oferecendo alta autonomia e conforto sem exigir CNH no modo limitado.",
     "fallbackImage": "bike.webp",
+    "mlId": "MLB7714485166",
     "url": "https://s.shopee.com.br/40imwDiOwG"
   },
   {
@@ -234,6 +301,7 @@ const products = [
     "removable": false,
     "description": "Modelo potente de 1500W de pico com bateria de 960 Wh, freios hidráulicos e suspensão dupla para trajetos exigentes.",
     "fallbackImage": "bike.webp",
+    "mlId": "MLB7986967250",
     "url": "https://meli.la/1JGk39J"
   },
   {
@@ -293,6 +361,7 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/2.png",
     "imageSource": "https://www.honeywhale.com.br/produto/k6s-bicicleta-eletrica-pneus-fat/",
     "imageCredit": "Honeywhale Brasil",
+    "mlId": "p:MLB78739984",
     "url": "https://s.shopee.com.br/AUwGgIG53N"
   },
   {
@@ -324,7 +393,8 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/08/%E7%94%BB%E6%9D%BF-4-%E6%8B%B7%E8%B4%9D.jpg",
     "imageSource": "https://www.honeywhale.com.br/produto/s150-bicicleta-eletrica-aro-48v-100km/",
     "imageCredit": "Honeywhale Brasil",
-    "url": "https://s.shopee.com.br/BW4NLF1Pt"
+    "mlId": "p:MLB74406653",
+    "url": "https://meli.la/1BGtspH"
   },
   {
     "id": "amyet-eb26",
@@ -355,6 +425,7 @@ const products = [
     "imageUrl": "https://cdn.shopify.com/s/files/1/0794/6292/4566/files/EB26-B.jpg?v=1727509849",
     "imageSource": "https://amyet.com/products/eb26",
     "imageCredit": "AMYET",
+    "mlId": "MLB7406236666",
     "url": "https://meli.la/1x6RHWC"
   },
   {
@@ -386,6 +457,7 @@ const products = [
     "imageUrl": "https://engwe.com/cdn/shop/files/M20.png?crop=center&height=1200&v=1794550110&width=1200",
     "imageSource": "https://engwe.com/products/engwe-m20",
     "imageCredit": "ENGWE",
+    "mlId": "MLB5274960535",
     "url": "https://meli.la/2Dxjkno"
   },
   {
@@ -414,6 +486,7 @@ const products = [
     "removable": false,
     "description": "Autopropelido de 60V com bateria de 1260 Wh, freios hidráulicos e suspensão dupla para rodar longe sem CNH.",
     "fallbackImage": "bike.webp",
+    "mlId": "MLB8093083534",
     "url": "https://meli.la/23xgKR6"
   },
   {
@@ -445,7 +518,8 @@ const products = [
     "imageUrl": "https://honeywhale.com.br/wp-content/uploads/2026/05/D_NQ_NP_2X_941189-MLA85299036645_052025-F.webp",
     "imageSource": "https://www.honeywhale.com.br/produto/bk08-bicicleta-eletrica-fat-bike-aro-motor-duplo/",
     "imageCredit": "Honeywhale Brasil",
-    "url": "https://s.shopee.com.br/qllAeNjRB"
+    "mlId": "p:MLB50645828",
+    "url": "https://meli.la/2NrfSvP"
   }
 ];
 
