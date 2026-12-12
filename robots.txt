@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://caionatividade.github.io/rota-eletrica/sitemap.xml
+Sitemap: https://movereletrico.com.br/sitemap.xml

@@ -30,7 +30,7 @@ Formatos aceitos em `mlId`:
 3. Preencha:
    - **Nome:** `Rota Eletrica Sync` (ou similar)
    - **Nome curto:** `rotaeletricasync`
-   - **Redirect URI:** `https://caionatividade.github.io/rota-eletrica/`
+   - **Redirect URI:** `https://movereletrico.com.br/`
    - **Escopos:** marque **Leitura** (`read`) e **Offline Access** (`offline_access`).
 4. Após criar, copie o **App ID** (`ML_CLIENT_ID`) e a **Secret Key** (`ML_CLIENT_SECRET`).
 
@@ -49,7 +49,7 @@ Adicione apenas estas 2 secrets:
 Se o log do Actions mostrar `403` em algum item com `client_credentials`, gere o primeiro `refresh_token`:
 1. Abra no navegador (substituindo `SEU_APP_ID`):
    ```text
-   https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=SEU_APP_ID&redirect_uri=https://caionatividade.github.io/rota-eletrica/
+   https://auth.mercadolivre.com.br/authorization?response_type=code&client_id=SEU_APP_ID&redirect_uri=https://movereletrico.com.br/
    ```
 2. Autorize e copie o parâmetro `code=TG-...` da URL de retorno.
 3. Troque o `code` pelos tokens via `POST https://api.mercadolibre.com/oauth/token` (`grant_type=authorization_code`) e salve o `refresh_token` retornado na secret `ML_REFRESH_TOKEN`.

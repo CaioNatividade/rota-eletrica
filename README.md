@@ -2,7 +2,7 @@
 
 Comparador técnico e vitrine de bicicletas elétricas, patinetes elétricos e autopropelidos, com foco em **física real aplicada** (Wh, autonomia estimada pelo peso/terreno e força em subidas em W/kg) e **enquadramento legal (Resolução CONTRAN nº 996/2023)**.
 
-Site publicado via GitHub Pages: `https://caionatividade.github.io/rota-eletrica/`
+Site publicado via GitHub Pages: `https://movereletrico.com.br/`
 
 ---
 
